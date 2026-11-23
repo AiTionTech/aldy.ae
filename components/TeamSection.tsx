@@ -17,13 +17,23 @@ import { SectionHeading } from "./common";
 type Photo = { src: string; thumb: string; w: number; h: number };
 const photos = (manifest as { team?: Record<string, Photo> }).team ?? {};
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0]!.toUpperCase())
-    .join("");
+/** Head-and-shoulders silhouette (suit + shirt collar) in the theme greys – placeholder until a real photo arrives */
+function PersonAvatar({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden>
+      {/* shoulders / jacket */}
+      <path d="M10 100c0-20 12-31 27-34l13 9 13-9c15 3 27 14 27 34z" fill="#5a5e66" />
+      {/* shirt collar */}
+      <path d="M41 67l9 8 9-8-3-5H44z" fill="#eef0f2" />
+      <path d="M50 75l-3 25h6z" fill="#2b2d31" />
+      {/* neck */}
+      <path d="M43 52h14v12l-7 6-7-6z" fill="#8a8f98" />
+      {/* head + hair */}
+      <ellipse cx="50" cy="38" rx="15" ry="17" fill="#8a8f98" />
+      <path d="M35 36c0-12 7-19 15-19s15 6 15 17c-3-5-8-7-15-7s-12 3-15 9z" fill="#3f4248" />
+    </svg>
+  );
+}
 
 export default function TeamSection() {
   if (!team.length) return null;
@@ -63,10 +73,9 @@ export default function TeamSection() {
                         className="size-full origin-[50%_12%] scale-[1.45] object-cover object-top transition-transform duration-500 group-hover:scale-[1.52]"
                       />
                     ) : (
-                      <div className="grid size-full place-items-center bg-charcoal" role="img" aria-label={label}>
-                        <span className="font-display text-4xl font-bold text-accent-500" aria-hidden>
-                          {initials(m.name)}
-                        </span>
+                      // generic person avatar on the same grey "studio" backdrop as the photos, until a photo is supplied
+                      <div className="relative size-full bg-[radial-gradient(circle_at_50%_30%,#f1f2f4,#d9dce1_55%,#a9aeb6)]" role="img" aria-label={label}>
+                        <PersonAvatar className="absolute inset-x-0 -bottom-[18%] mx-auto h-[125%] w-auto origin-bottom transition-transform duration-500 group-hover:scale-105" />
                       </div>
                     )}
                   </div>

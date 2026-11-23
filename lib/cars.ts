@@ -1,22 +1,20 @@
 import rawCars from "@/data/cars.json";
 import manifest from "@/data/image-manifest.json";
 import { carContent, jacColours } from "@/content/cars";
+import { formatAED } from "./format";
 import type { Prices } from "./pricing";
 
-export type Category = "economy" | "luxury";
+// Visitors see no categories any more (user, 23 Nov 2026): the Rolls-Royces were removed, so "Luxury" was dropped and the
+// filters/menu show just "Cars". "economy" is kept only so /cars/economy/ still builds (old WordPress URLs and
+// /cars/luxury/ redirect there – public/_redirects). It is not linked from the menu or filters.
+export type Category = "economy";
 
 export const categories: Record<Category, { label: string; title: string; intro: string }> = {
   economy: {
     label: "Economy",
     title: "Economy & everyday cars",
     intro:
-      "Reliable, fuel-efficient cars for daily driving, business trips and monthly rentals – from compact sedans to SUVs and executive saloons.",
-  },
-  luxury: {
-    label: "Luxury",
-    title: "Luxury cars",
-    intro:
-      "Rolls-Royce Phantom, Ghost and Cullinan for weddings, VIP guests, events and unforgettable trips around Dubai.",
+      "Reliable cars for daily driving, business trips and monthly rentals – from compact sedans and family MPVs to executive saloons and the Toyota Land Cruiser.",
   },
 };
 
@@ -69,7 +67,6 @@ function normaliseIncluded(list: string[]) {
 function toCar(r: RawCar): Car {
   const c = carContent[r.slug];
   if (!c) throw new Error(`content/cars.ts is missing an entry for "${r.slug}"`);
-  const isRolls = r.make === "Rolls-Royce";
   const label = `${c.name} ${r.year}`;
   return {
     slug: r.slug,
@@ -85,8 +82,7 @@ function toCar(r: RawCar): Car {
     doors: r.doors,
     bags: r.bags,
     price: { day: r.price_aed.day, week: r.price_aed.week, month: r.price_aed.month },
-    // Rolls-Royce deposit was never published on the old site – show "on request" until Aldy confirms
-    deposit: isRolls ? null : r.deposit_aed,
+    deposit: r.deposit_aed, // null = "on request"
     minDays: r.min_days,
     extraKmFee: r.extra_km_fee ? r.extra_km_fee.replace(/\s*\/\s*Extra Km/i, " per extra km") : null,
     included: normaliseIncluded(r.included.length ? r.included : ["Third Party Liability"]),
@@ -138,10 +134,15 @@ export function relatedCars(car: Car, n = 3): Car[] {
 
 /** Minimal shape for car cards – keeps the client payload small when cards render inside client components */
 export type CardCar = Pick<Car, "slug" | "name" | "make" | "year" | "category" | "bodyType" | "seats" | "transmission" | "fuelType" | "price"> & {
+  /** unique per card (slug, or slug + colour for the per-colour cards) – use as the React key */
+  key: string;
   images: CarImage[];
   colours?: { name: string; swatch: string }[];
+  /** set on a per-colour card: opens the car page with this colour selected (?colour=) */
+  colour?: { name: string; swatch: string };
 };
 export const toCard = (c: Car): CardCar => ({
+  key: c.slug,
   slug: c.slug,
   name: c.name,
   make: c.make,
@@ -156,6 +157,22 @@ export const toCard = (c: Car): CardCar => ({
   colours: c.colours?.map(({ name, swatch }) => ({ name, swatch })),
 });
 
+/**
+ * Cards for full car lists (/cars/, /cars/economy/): a car with colour options (JAC J7) becomes one card per colour
+ * with that colour's photos (user request 23 Nov 2026). The car page stays one page with the colour picker.
+ */
+export const toCards = (c: Car): CardCar[] =>
+  c.colours?.length
+    ? c.colours.map((col) => ({
+        ...toCard(c),
+        key: `${c.slug}-${col.name.toLowerCase()}`,
+        name: `${c.name} ${col.name}`,
+        images: col.images.slice(0, 4),
+        colours: undefined,
+        colour: { name: col.name, swatch: col.swatch },
+      }))
+    : [toCard(c)];
+
 /** What the gallery + booking widget need on the client */
 export type ShowcaseCar = Pick<Car, "slug" | "name" | "year" | "price" | "minDays" | "images" | "colours">;
 export const toShowcase = (c: Car): ShowcaseCar => ({
@@ -168,4 +185,17 @@ export const toShowcase = (c: Car): ShowcaseCar => ({
   colours: c.colours,
 });
 
-export const cheapestDay =(list: Car[] = cars) => Math.min(...list.map((c) => c.price.day));
+export const cheapestDay = (list: Car[] = cars) => Math.min(...list.map((c) => c.price.day));
+export const priciestDay = (list: Car[] = cars) => Math.max(...list.map((c) => c.price.day));
+
+/** Cheapest and most expensive car per day – used for "From the AED 69-a-day Attrage to the Land Cruiser" lines */
+export function fleetRange() {
+  const byDay = [...cars].sort((a, b) => a.price.day - b.price.day);
+  return { cheapest: byDay[0]!, priciest: byDay[byDay.length - 1]! };
+}
+
+/** e.g. "From the AED 69-a-day Mitsubishi Attrage to the Toyota Land Cruiser VXR" */
+export function fleetLine() {
+  const { cheapest, priciest } = fleetRange();
+  return `From the ${formatAED(cheapest.price.day)}-a-day ${cheapest.name} to the ${priciest.name}`;
+}

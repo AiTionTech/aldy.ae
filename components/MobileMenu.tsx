@@ -6,11 +6,10 @@ import { useEffect, useState } from "react";
 import { BookOpen, Car, ChevronRight, CircleHelp, Home, Info, MapPin, Menu, Phone, Send, X } from "lucide-react";
 import { nav, site, waLink } from "@/lib/site";
 import { Logo, WhatsAppIcon } from "./icons";
-import type { NavCategory } from "./NavLinks";
 
 const ICONS: Record<string, typeof Car> = { "/": Home, "/cars/": Car, "/locations/": MapPin, "/faq/": CircleHelp, "/blog/": BookOpen, "/about/": Info, "/contact/": Send };
 
-export default function MobileMenu({ categories }: { categories: NavCategory[] }) {
+export default function MobileMenu() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -41,7 +40,7 @@ export default function MobileMenu({ categories }: { categories: NavCategory[] }
         <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50">
           <button className="animate-[fade-in_.2s_ease-out] absolute inset-0 bg-ink/25" aria-label="Close menu" onClick={() => setOpen(false)} />
           <div
-            className="animate-[slide-in_.28s_cubic-bezier(.2,.8,.2,1)] absolute inset-y-2 right-2 flex w-[min(22rem,calc(100vw-1rem))] flex-col overflow-y-auto rounded-[2rem] border border-line bg-canvas p-5 shadow-lift"
+            className="animate-[slide-in_.28s_cubic-bezier(.2,.8,.2,1)] absolute top-2 right-2 flex max-h-[calc(100dvh-1rem)] w-[min(22rem,calc(100vw-1rem))] flex-col overflow-y-auto rounded-[2rem] border border-line bg-canvas p-5 shadow-lift"
             onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
           >
             <div className="flex items-center justify-between">
@@ -75,22 +74,8 @@ export default function MobileMenu({ categories }: { categories: NavCategory[] }
               </ul>
             </nav>
 
-            <ul className="mt-4 grid grid-cols-2 gap-2">
-              {categories.map((c) => (
-                <li key={c.href}>
-                  <Link href={c.href} className="block overflow-hidden rounded-2xl border border-line bg-white">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.img} alt="" width={200} height={113} loading="lazy" className="aspect-[16/9] w-full object-cover" />
-                    <span className="block p-2.5">
-                      <span className="block text-sm leading-tight font-semibold">{c.title}</span>
-                      <span className="block text-xs text-muted">{c.text}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-auto space-y-2 pt-4">
+            {/* compact panel (user, 23 Nov 2026): only as tall as its content, not the full screen height */}
+            <div className="mt-4 space-y-2">
               <a href={waLink("Hello Aldy Rent A Car, I would like to rent a car.")} target="_blank" rel="noopener" className="btn-wa w-full py-3.5">
                 <WhatsAppIcon className="size-4" /> Book on WhatsApp
               </a>

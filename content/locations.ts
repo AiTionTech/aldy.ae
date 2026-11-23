@@ -10,9 +10,10 @@ export type LocationContent = {
 };
 
 const CITY = ["mitsubishi-attrage", "nissan-sunny", "toyota-corolla"];
-const BUSINESS = ["mercedes-benz-c300", "tesla-model-3-long-range", "mazda-cx30"];
-const FAMILY = ["toyota-land-cruiser", "mitsubishi-xpander", "mazda-cx30"];
-const LUXURY = ["rolls-royce-phantom", "rolls-royce-ghost", "rolls-royce-cullinan"];
+const BUSINESS = ["mercedes-benz-c300", "tesla-model-3-long-range", "toyota-corolla"];
+const FAMILY = ["toyota-land-cruiser", "mitsubishi-xpander", "jac-j7"];
+// premium picks since the Rolls-Royces left the fleet (23 Nov 2026)
+const PREMIUM = ["toyota-land-cruiser", "mercedes-benz-c300", "tesla-model-3-long-range"];
 const MONTHLY = ["mg5", "toyota-yaris", "jac-j7"];
 
 export const locationContent: Record<string, LocationContent> = {
@@ -32,7 +33,7 @@ export const locationContent: Record<string, LocationContent> = {
       "Book a car with us in Dubai for the trip, or ask on WhatsApp about delivery directly to Al Ain for longer rentals.",
     ],
     tip: "The road up Jebel Hafeet has around 60 bends – take it slowly and stop at the summit for the views at sunset.",
-    popular: ["toyota-land-cruiser", "mazda-cx30", "toyota-corolla"],
+    popular: ["toyota-land-cruiser", "mitsubishi-xpander", "toyota-corolla"],
   },
   "al-barsha": {
     group: "Dubai neighbourhoods",
@@ -68,7 +69,7 @@ export const locationContent: Record<string, LocationContent> = {
       "Tell us your flight details on WhatsApp and we will arrange for your car to be handed over at the airport, so you can drive straight to your hotel or home.",
     ],
     tip: "DWC is about 45 minutes from Downtown via Sheikh Mohammed Bin Zayed Road or Emirates Road – allow extra time at rush hour.",
-    popular: ["toyota-land-cruiser", "mazda-cx30", "nissan-sunny"],
+    popular: ["toyota-land-cruiser", "mitsubishi-xpander", "nissan-sunny"],
   },
   "al-nahda": {
     group: "Dubai neighbourhoods",
@@ -110,7 +111,7 @@ export const locationContent: Record<string, LocationContent> = {
     group: "Dubai neighbourhoods",
     intro: [
       "Al Safa is a leafy villa area between Jumeirah and Sheikh Zayed Road, close to Safa Park, City Walk and Box Park.",
-      "Families here often need a second car or a larger SUV for visiting relatives. We deliver to your villa, and weekly or monthly rentals keep costs down.",
+      "Families here often need a second car or a larger SUV for visiting relatives. We deliver to your villa, and monthly rentals keep costs down.",
     ],
     tip: "Al Wasl Road is the quickest local road for reaching Jumeirah beaches and Downtown from Al Safa.",
     popular: FAMILY,
@@ -146,19 +147,19 @@ export const locationContent: Record<string, LocationContent> = {
     group: "Dubai landmarks & malls",
     intro: [
       "The Burj Khalifa is Dubai's most famous landmark, and the hotels and residences around it are among the city's most popular places to stay.",
-      "Arrive in style for At the Top, a dinner overlooking the fountains or a special event. We deliver both everyday and luxury cars to the Burj Khalifa area.",
+      "Arrive in style for At the Top, a dinner overlooking the fountains or a special event. We deliver everyday cars, executive saloons and premium SUVs to the Burj Khalifa area.",
     ],
     tip: "Use the Dubai Mall car parks or hotel valet parking – street parking around the tower is very limited.",
-    popular: LUXURY,
+    popular: PREMIUM,
   },
   "burj-al-arab": {
     group: "Dubai landmarks & malls",
     intro: [
       "The Burj Al Arab and the surrounding Madinat Jumeirah resorts are some of Dubai's best-known luxury addresses, right on Jumeirah Beach.",
-      "A Rolls-Royce or premium SUV suits the setting perfectly for dinners, celebrations and photo shoots. We deliver directly to your hotel.",
+      "A Mercedes-Benz C300 or the Toyota Land Cruiser suits the setting for dinners, celebrations and days out along the coast. We deliver directly to your hotel.",
     ],
     tip: "Access to the Burj Al Arab bridge is for hotel guests and restaurant bookings only – keep your reservation handy.",
-    popular: LUXURY,
+    popular: PREMIUM,
   },
   "business-bay": {
     group: "Dubai neighbourhoods",
@@ -209,10 +210,10 @@ export const locationContent: Record<string, LocationContent> = {
     group: "Dubai neighbourhoods",
     intro: [
       "Downtown Dubai is the city's showpiece district: the Burj Khalifa, Dubai Mall, the Dubai Fountain and Dubai Opera are all within walking distance.",
-      "From Downtown you can drive to the beaches, Business Bay and the airport in minutes. Choose a luxury car for special occasions or an economical car for everyday use.",
+      "From Downtown you can drive to the beaches, Business Bay and the airport in minutes. Choose an executive car or premium SUV for special occasions, or an economical car for everyday use.",
     ],
     tip: "Downtown roads get busy around fountain show times in the evening – allow extra time.",
-    popular: ["rolls-royce-ghost", "mercedes-benz-c300", "mazda-cx30"],
+    popular: ["mitsubishi-xpander", "mercedes-benz-c300", "tesla-model-3-long-range"],
   },
   "dubai-creek": {
     group: "Dubai landmarks & malls",
@@ -239,7 +240,7 @@ export const locationContent: Record<string, LocationContent> = {
       "Send us your flight number on WhatsApp and we will arrange for your car to be ready when you land, so you can skip the taxi queue and drive straight to your hotel.",
     ],
     tip: "Allow time for passport control and baggage; we track your arrival time when you share your flight details.",
-    popular: ["mazda-cx30", "toyota-corolla", "rolls-royce-phantom"],
+    popular: ["mitsubishi-xpander", "toyota-corolla", "mercedes-benz-c300"],
   },
   "dubai-investment-park": {
     group: "Dubai neighbourhoods",
@@ -257,7 +258,7 @@ export const locationContent: Record<string, LocationContent> = {
       "Meet us at Dubai Mall to collect your car, or have it delivered to one of the many nearby hotels and residences.",
     ],
     tip: "Note your car park zone and level – Dubai Mall's car parks are huge, especially on weekend evenings.",
-    popular: ["rolls-royce-cullinan", "mercedes-benz-c300", "toyota-corolla"],
+    popular: ["mitsubishi-xpander", "mercedes-benz-c300", "toyota-corolla"],
   },
   "dubai-marina": {
     group: "Dubai neighbourhoods",
@@ -266,16 +267,16 @@ export const locationContent: Record<string, LocationContent> = {
       "Residents and holidaymakers use our cars to reach Palm Jumeirah, Downtown and Abu Dhabi. We deliver directly to your building.",
     ],
     tip: "Marina traffic is slow in the evenings – Al Sufouh Road and the Marina exits from Sheikh Zayed Road are good alternatives.",
-    popular: ["tesla-model-3-long-range", "mazda-cx30", "jac-j7"],
+    popular: ["tesla-model-3-long-range", "mitsubishi-xpander", "jac-j7"],
   },
   "emirates-hills": {
     group: "Dubai neighbourhoods",
     intro: [
       "Emirates Hills is one of Dubai's most exclusive villa communities, set around the Montgomerie golf course near Dubai Marina.",
-      "For residents and their guests we offer luxury cars for events and premium SUVs for family use, delivered to your door.",
+      "For residents and their guests we offer executive cars for events and premium SUVs for family use, delivered to your door.",
     ],
     tip: "Gated communities need visitor access – tell us the gate and villa number so the hand-over goes smoothly.",
-    popular: LUXURY,
+    popular: PREMIUM,
   },
   "etihad-mall": {
     group: "Dubai landmarks & malls",
@@ -290,7 +291,7 @@ export const locationContent: Record<string, LocationContent> = {
     group: "Dubai neighbourhoods",
     intro: [
       "Dubai Internet City is home to the regional offices of many global technology companies, next to Media City and Knowledge Park.",
-      "For business visitors and new arrivals waiting for their own car, our weekly and monthly rentals offer a flexible solution.",
+      "For business visitors and new arrivals waiting for their own car, our monthly rentals offer a flexible solution.",
     ],
     tip: "Most office buildings have paid visitor parking – the Internet City metro station is right on Sheikh Zayed Road.",
     popular: BUSINESS,
@@ -320,7 +321,7 @@ export const locationContent: Record<string, LocationContent> = {
       "It is one of the most popular areas for holidaymakers. We deliver to JBR hotels and apartments so you can explore the rest of Dubai at your own pace.",
     ],
     tip: "The Beach and JBR car parks are the easiest options; The Walk itself is mostly pedestrian.",
-    popular: ["rolls-royce-cullinan", "mazda-cx30", "nissan-sunny"],
+    popular: ["mitsubishi-xpander", "mercedes-benz-c300", "nissan-sunny"],
   },
   "mall-of-emirates": {
     group: "Dubai landmarks & malls",

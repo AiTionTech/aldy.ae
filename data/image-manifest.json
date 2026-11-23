@@ -1,147 +1,5 @@
 {
   "cars": {
-    "rolls-royce-phantom": [
-      {
-        "src": "/images/cars/rolls-royce-phantom/1.webp",
-        "md": "/images/cars/rolls-royce-phantom/1-1000.webp",
-        "thumb": "/images/cars/rolls-royce-phantom/1-600.webp",
-        "mini": "/images/cars/rolls-royce-phantom/1-200.webp",
-        "w": 1000,
-        "h": 1000
-      },
-      {
-        "src": "/images/cars/rolls-royce-phantom/2.webp",
-        "md": "/images/cars/rolls-royce-phantom/2-1000.webp",
-        "thumb": "/images/cars/rolls-royce-phantom/2-600.webp",
-        "mini": "/images/cars/rolls-royce-phantom/2-200.webp",
-        "w": 1600,
-        "h": 900
-      },
-      {
-        "src": "/images/cars/rolls-royce-phantom/3.webp",
-        "md": "/images/cars/rolls-royce-phantom/3-1000.webp",
-        "thumb": "/images/cars/rolls-royce-phantom/3-600.webp",
-        "mini": "/images/cars/rolls-royce-phantom/3-200.webp",
-        "w": 1600,
-        "h": 900
-      },
-      {
-        "src": "/images/cars/rolls-royce-phantom/4.webp",
-        "md": "/images/cars/rolls-royce-phantom/4-1000.webp",
-        "thumb": "/images/cars/rolls-royce-phantom/4-600.webp",
-        "mini": "/images/cars/rolls-royce-phantom/4-200.webp",
-        "w": 1600,
-        "h": 900
-      },
-      {
-        "src": "/images/cars/rolls-royce-phantom/5.webp",
-        "md": "/images/cars/rolls-royce-phantom/5-1000.webp",
-        "thumb": "/images/cars/rolls-royce-phantom/5-600.webp",
-        "mini": "/images/cars/rolls-royce-phantom/5-200.webp",
-        "w": 1600,
-        "h": 900
-      },
-      {
-        "src": "/images/cars/rolls-royce-phantom/6.webp",
-        "md": "/images/cars/rolls-royce-phantom/6-1000.webp",
-        "thumb": "/images/cars/rolls-royce-phantom/6-600.webp",
-        "mini": "/images/cars/rolls-royce-phantom/6-200.webp",
-        "w": 1600,
-        "h": 900
-      }
-    ],
-    "rolls-royce-cullinan": [
-      {
-        "src": "/images/cars/rolls-royce-cullinan/1.webp",
-        "md": "/images/cars/rolls-royce-cullinan/1-1000.webp",
-        "thumb": "/images/cars/rolls-royce-cullinan/1-600.webp",
-        "mini": "/images/cars/rolls-royce-cullinan/1-200.webp",
-        "w": 1000,
-        "h": 1000
-      },
-      {
-        "src": "/images/cars/rolls-royce-cullinan/2.webp",
-        "md": "/images/cars/rolls-royce-cullinan/2-1000.webp",
-        "thumb": "/images/cars/rolls-royce-cullinan/2-600.webp",
-        "mini": "/images/cars/rolls-royce-cullinan/2-200.webp",
-        "w": 1200,
-        "h": 630
-      },
-      {
-        "src": "/images/cars/rolls-royce-cullinan/3.webp",
-        "md": "/images/cars/rolls-royce-cullinan/3-1000.webp",
-        "thumb": "/images/cars/rolls-royce-cullinan/3-600.webp",
-        "mini": "/images/cars/rolls-royce-cullinan/3-200.webp",
-        "w": 1200,
-        "h": 630
-      },
-      {
-        "src": "/images/cars/rolls-royce-cullinan/4.webp",
-        "md": "/images/cars/rolls-royce-cullinan/4-1000.webp",
-        "thumb": "/images/cars/rolls-royce-cullinan/4-600.webp",
-        "mini": "/images/cars/rolls-royce-cullinan/4-200.webp",
-        "w": 1200,
-        "h": 630
-      },
-      {
-        "src": "/images/cars/rolls-royce-cullinan/5.webp",
-        "md": "/images/cars/rolls-royce-cullinan/5-1000.webp",
-        "thumb": "/images/cars/rolls-royce-cullinan/5-600.webp",
-        "mini": "/images/cars/rolls-royce-cullinan/5-200.webp",
-        "w": 1200,
-        "h": 630
-      },
-      {
-        "src": "/images/cars/rolls-royce-cullinan/6.webp",
-        "md": "/images/cars/rolls-royce-cullinan/6-1000.webp",
-        "thumb": "/images/cars/rolls-royce-cullinan/6-600.webp",
-        "mini": "/images/cars/rolls-royce-cullinan/6-200.webp",
-        "w": 1200,
-        "h": 630
-      }
-    ],
-    "rolls-royce-ghost": [
-      {
-        "src": "/images/cars/rolls-royce-ghost/1.webp",
-        "md": "/images/cars/rolls-royce-ghost/1-1000.webp",
-        "thumb": "/images/cars/rolls-royce-ghost/1-600.webp",
-        "mini": "/images/cars/rolls-royce-ghost/1-200.webp",
-        "w": 1000,
-        "h": 1000
-      },
-      {
-        "src": "/images/cars/rolls-royce-ghost/2.webp",
-        "md": "/images/cars/rolls-royce-ghost/2-1000.webp",
-        "thumb": "/images/cars/rolls-royce-ghost/2-600.webp",
-        "mini": "/images/cars/rolls-royce-ghost/2-200.webp",
-        "w": 1200,
-        "h": 630
-      },
-      {
-        "src": "/images/cars/rolls-royce-ghost/3.webp",
-        "md": "/images/cars/rolls-royce-ghost/3-1000.webp",
-        "thumb": "/images/cars/rolls-royce-ghost/3-600.webp",
-        "mini": "/images/cars/rolls-royce-ghost/3-200.webp",
-        "w": 1200,
-        "h": 630
-      },
-      {
-        "src": "/images/cars/rolls-royce-ghost/4.webp",
-        "md": "/images/cars/rolls-royce-ghost/4-1000.webp",
-        "thumb": "/images/cars/rolls-royce-ghost/4-600.webp",
-        "mini": "/images/cars/rolls-royce-ghost/4-200.webp",
-        "w": 1200,
-        "h": 630
-      },
-      {
-        "src": "/images/cars/rolls-royce-ghost/5.webp",
-        "md": "/images/cars/rolls-royce-ghost/5-1000.webp",
-        "thumb": "/images/cars/rolls-royce-ghost/5-600.webp",
-        "mini": "/images/cars/rolls-royce-ghost/5-200.webp",
-        "w": 1200,
-        "h": 630
-      }
-    ],
     "toyota-land-cruiser": [
       {
         "src": "/images/cars/toyota-land-cruiser/1.webp",
@@ -574,72 +432,6 @@
         "h": 1214
       }
     ],
-    "mazda-cx30": [
-      {
-        "src": "/images/cars/mazda-cx30/1.webp",
-        "md": "/images/cars/mazda-cx30/1-1000.webp",
-        "thumb": "/images/cars/mazda-cx30/1-600.webp",
-        "mini": "/images/cars/mazda-cx30/1-200.webp",
-        "w": 1600,
-        "h": 1200
-      },
-      {
-        "src": "/images/cars/mazda-cx30/2.webp",
-        "md": "/images/cars/mazda-cx30/2-1000.webp",
-        "thumb": "/images/cars/mazda-cx30/2-600.webp",
-        "mini": "/images/cars/mazda-cx30/2-200.webp",
-        "w": 1600,
-        "h": 1200
-      },
-      {
-        "src": "/images/cars/mazda-cx30/3.webp",
-        "md": "/images/cars/mazda-cx30/3-1000.webp",
-        "thumb": "/images/cars/mazda-cx30/3-600.webp",
-        "mini": "/images/cars/mazda-cx30/3-200.webp",
-        "w": 1600,
-        "h": 1200
-      },
-      {
-        "src": "/images/cars/mazda-cx30/4.webp",
-        "md": "/images/cars/mazda-cx30/4-1000.webp",
-        "thumb": "/images/cars/mazda-cx30/4-600.webp",
-        "mini": "/images/cars/mazda-cx30/4-200.webp",
-        "w": 1600,
-        "h": 1200
-      },
-      {
-        "src": "/images/cars/mazda-cx30/5.webp",
-        "md": "/images/cars/mazda-cx30/5-1000.webp",
-        "thumb": "/images/cars/mazda-cx30/5-600.webp",
-        "mini": "/images/cars/mazda-cx30/5-200.webp",
-        "w": 1600,
-        "h": 1200
-      },
-      {
-        "src": "/images/cars/mazda-cx30/6.webp",
-        "md": "/images/cars/mazda-cx30/6-1000.webp",
-        "thumb": "/images/cars/mazda-cx30/6-600.webp",
-        "mini": "/images/cars/mazda-cx30/6-200.webp",
-        "w": 1600,
-        "h": 1200
-      },
-      {
-        "src": "/images/cars/mazda-cx30/7.webp",
-        "md": "/images/cars/mazda-cx30/7-1000.webp",
-        "thumb": "/images/cars/mazda-cx30/7-600.webp",
-        "mini": "/images/cars/mazda-cx30/7-200.webp",
-        "w": 1600,
-        "h": 1200
-      },
-      {
-        "src": "/images/cars/mazda-cx30/8.webp",
-        "md": "/images/cars/mazda-cx30/8-1000.webp",
-        "thumb": "/images/cars/mazda-cx30/8-600.webp",
-        "mini": "/images/cars/mazda-cx30/8-200.webp",
-        "w": 1600,
-        "h": 1200
-      }
-    ],
     "toyota-yaris": [
       {
         "src": "/images/cars/toyota-yaris/1.webp",
@@ -980,13 +772,6 @@
     ]
   },
   "blog": {
-    "a-guide-to-renting-a-luxury-car-in-dubai": {
-      "src": "/images/blog/a-guide-to-renting-a-luxury-car-in-dubai.webp",
-      "md": "/images/blog/a-guide-to-renting-a-luxury-car-in-dubai-1000.webp",
-      "thumb": "/images/blog/a-guide-to-renting-a-luxury-car-in-dubai-600.webp",
-      "w": 1400,
-      "h": 519
-    },
     "road-trips-from-dubai": {
       "src": "/images/blog/road-trips-from-dubai.webp",
       "md": "/images/blog/road-trips-from-dubai-1000.webp",
@@ -1001,12 +786,6 @@
       "w": 1400,
       "h": 934
     }
-  },
-  "hero": {
-    "src": "/images/hero-phantom.webp",
-    "thumb": "/images/hero-phantom-640.webp",
-    "w": 974,
-    "h": 462
   },
   "team": {
     "atheef-jalaldeen": {

@@ -11,7 +11,7 @@ import AnimatedCounter from "@/components/ui/animated-counter";
 export const metadata = pageMeta({
   title: "About Aldy Rent A Car – Car Rental Company in Garhoud, Dubai",
   description:
-    "Aldy Rent A Car LLC is a Dubai car rental company in Garhoud offering economy and luxury cars, simple WhatsApp booking and delivery across Dubai and Sharjah.",
+    "Aldy Rent A Car LLC is a Dubai car rental company in Garhoud offering everyday cars, executive saloons and SUVs, simple WhatsApp booking and delivery across Dubai and Sharjah.",
   path: "/about/",
 });
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
   // real figures only (never invent stats): Google rating, cars on the site, delivery areas, support hours
   const stats = [
     { value: site.googleRating, decimals: 1, suffix: "★", label: "Google rating from our customers" },
-    { value: cars.length, decimals: 0, suffix: "", label: "Car models, from economy to Rolls-Royce" },
+    { value: cars.length, decimals: 0, suffix: "", label: "Car models, from city cars to the Land Cruiser" },
     { value: locations.length, decimals: 0, suffix: "", label: "Delivery areas in Dubai and Sharjah" },
     { value: 24, decimals: 0, suffix: "/7", label: "Support and car delivery" },
   ];
@@ -38,7 +38,7 @@ export default function AboutPage() {
         crumbs={[{ name: "About", path: "/about/" }]}
         eyebrow="About us"
         title="A Dubai car rental company that puts customers first"
-        intro={`${site.legalName} rents economy and luxury cars to residents, visitors and businesses across Dubai and Sharjah.`}
+        intro={`${site.legalName} rents everyday cars, executive saloons and SUVs to residents, visitors and businesses across Dubai and Sharjah.`}
       />
 
       {/* our story + photo card */}
@@ -46,11 +46,11 @@ export default function AboutPage() {
         <div className="prose-aldy text-base leading-8">
           <p>
             From our office in Al Garhoud, minutes from Dubai International Airport, we help people get on the road quickly – whether that means an economical sedan for a month of commuting, a
-            family SUV for a holiday or a Rolls-Royce for a wedding day.
+            family SUV for a holiday or an executive car for a special occasion.
           </p>
           <p>
-            Our fleet covers everyday cars such as the Toyota Corolla, Nissan Sunny and Mitsubishi Attrage, comfortable SUVs like the Mazda CX-30 and Toyota Land Cruiser, executive cars including
-            the Mercedes-Benz C300 and Tesla Model 3, and the Rolls-Royce Phantom, Ghost and Cullinan.
+            Our fleet covers everyday cars such as the Toyota Corolla, Nissan Sunny and Mitsubishi Attrage, family cars like the Mitsubishi Xpander and Toyota Land Cruiser,
+            and executive cars including the Mercedes-Benz C300 and Tesla Model 3.
           </p>
           <p>
             We keep booking simple. Choose a car on our website, pick your dates and send the details to us on WhatsApp. We confirm availability and the final price, then deliver the car to you. You

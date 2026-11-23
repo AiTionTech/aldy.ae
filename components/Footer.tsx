@@ -30,11 +30,12 @@ const groups: { title: string; links: [href: string, label: string][] }[] = [
   },
   {
     title: "Rentals",
+    // No Economy/Luxury links since the fleet update (23 Nov 2026) – visitors see one "Cars" list.
     // TODO: add "SUV" and "Monthly rentals" once those pages / filters exist
     links: [
-      ["/cars/economy/", "Economy cars"],
-      ["/cars/luxury/", "Luxury cars"],
       ["/cars/", "All cars"],
+      ["/cars/toyota-land-cruiser/", "Toyota Land Cruiser"],
+      ["/cars/tesla-model-3-long-range/", "Tesla Model 3"],
       ["/locations/dubai-international-airport-dxb/", "Airport delivery"],
     ],
   },
@@ -60,7 +61,7 @@ export default function Footer() {
           <div className="max-w-md">
             <Logo className="h-9 w-auto brightness-0 invert" />
             <p className="mt-4 text-sm leading-6">
-              Economy and luxury car rental in Dubai. Choose your car online and book in seconds on WhatsApp – we deliver to your door, hotel or the airport.
+              Car rental in Dubai – city cars, family SUVs and executive saloons. Choose your car online and book in seconds on WhatsApp – we deliver to your door, hotel or the airport.
             </p>
           </div>
           <div className="flex flex-col gap-4 md:items-end">

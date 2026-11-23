@@ -1,6 +1,7 @@
 // JSON-LD builders (HANDOVER §9)
 import type { Car } from "./cars";
-import { carPath } from "./cars";
+import { carPath, cheapestDay, priciestDay } from "./cars";
+import { formatAED } from "./format";
 import { absoluteUrl, site } from "./site";
 
 export function businessSchema() {
@@ -12,10 +13,10 @@ export function businessSchema() {
     alternateName: site.name,
     url: site.url,
     logo: absoluteUrl("/images/brand/icon-512.png"),
-    image: absoluteUrl("/images/cars/rolls-royce-cullinan/1.webp"),
+    image: absoluteUrl("/images/cars/toyota-land-cruiser/1.webp"),
     telephone: "+971506771216",
     email: site.email,
-    priceRange: "AED 99 – AED 5,500 per day",
+    priceRange: `${formatAED(cheapestDay())} – ${formatAED(priciestDay())} per day`,
     address: {
       "@type": "PostalAddress",
       streetAddress: `${site.address.line1}, ${site.address.line2}`,

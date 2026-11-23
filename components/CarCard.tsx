@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Fuel, Settings2, Users } from "lucide-react";
 import type { CardCar } from "@/lib/cars";
-import { carPath, categories } from "@/lib/cars";
+import { carPath } from "@/lib/cars";
 import { formatAED } from "@/lib/format";
 import CardPhotos from "./CardPhotos";
 
@@ -19,13 +19,16 @@ export default function CarCard({ car, priority = false, query = "" }: { car: Ca
     { Icon: Settings2, label: "Gearbox", value: car.transmission },
     { Icon: Fuel, label: "Fuel", value: car.fuelType },
   ];
+  // per-colour card (JAC J7): open the car page with that colour selected, keeping any ?from=&to= dates
+  const params = new URLSearchParams(query.startsWith("?") ? query.slice(1) : query);
+  if (car.colour) params.set("colour", car.colour.name.toLowerCase());
+  const href = `${carPath(car)}${params.size ? `?${params}` : ""}`;
   return (
     <article className="group relative flex flex-col rounded-3xl border border-white/10 bg-brand-500 p-2.5 text-white shadow-card transition-[box-shadow,transform,border-color] duration-500 hover:-translate-y-1.5 hover:border-accent-500/60 hover:shadow-lift">
       {/* inset photo */}
       <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-sand">
         <CardPhotos images={car.images} priority={priority} />
         <span className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/70 to-transparent" aria-hidden />
-        <span className="absolute top-3 left-3 rounded-full bg-brand-500/90 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">{categories[car.category].label}</span>
         {car.colours && (
           <span className="absolute top-3 right-3 flex gap-1 rounded-full bg-brand-500/90 px-2 py-1.5" role="img" aria-label={`Available in ${car.colours.length} colours`}>
             {car.colours.map((c) => (
@@ -33,10 +36,16 @@ export default function CarCard({ car, priority = false, query = "" }: { car: Ca
             ))}
           </span>
         )}
+        {car.colour && (
+          <span className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-brand-500/90 py-1 pr-3 pl-1.5 text-xs font-semibold text-white">
+            <span className="size-3.5 rounded-full ring-1 ring-white/50" style={{ background: car.colour.swatch }} aria-hidden />
+            {car.colour.name}
+          </span>
+        )}
         {/* name over the photo */}
         <div className="absolute inset-x-0 bottom-0 p-4">
           <h3 className="font-display text-xl font-semibold tracking-tight text-white drop-shadow-sm">
-            <Link href={`${carPath(car)}${query}`} className="after:absolute after:inset-0 after:z-10">
+            <Link href={href} className="after:absolute after:inset-0 after:z-10">
               {car.name}
             </Link>
           </h3>

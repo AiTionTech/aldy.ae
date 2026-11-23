@@ -113,7 +113,8 @@ export default function VideoHero({
       </div>
 
       {/* phones: fill the whole screen below the header (no white strip); desktop: 86% of the screen */}
-      <div className="container-x relative flex min-h-[calc(100svh-4rem)] flex-col justify-center py-14 sm:min-h-[calc(86svh-4rem)] lg:py-20">
+      {/* phones: extra bottom padding lifts the centred text a little higher (user, 23 Nov 2026) */}
+      <div className="container-x relative flex min-h-[calc(100svh-4rem)] flex-col justify-center pt-10 pb-32 sm:min-h-[calc(86svh-4rem)] sm:py-14 lg:py-20">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">{children}</div>
       </div>
 

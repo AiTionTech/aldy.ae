@@ -6,11 +6,11 @@
     "posterSmall": "/video/hero-poster-800.webp",
     "w": 1600,
     "h": 900,
-    "source": "Montage of Rolls-Royce photos from the aldy.ae media library (scripts/make-montage.mjs)",
-    "licence": "Aldy Rent A Car website images",
+    "source": "Montage of Aldy's own Toyota Land Cruiser 300 VXR photos (white) – supplied by the client 23 Nov 2026",
+    "licence": "Aldy Rent A Car own photos",
     "trimmed": {
       "start": 0,
-      "duration": 17.6
+      "duration": 20.4
     }
   }
 }

@@ -26,7 +26,7 @@ export const posts: BlogPost[] = [
       { h2: "Before you book" },
       {
         list: [
-          "Compare prices – look at daily, weekly and monthly rates. Longer rentals usually cost much less per day.",
+          "Compare prices – look at daily and monthly rates. A monthly rental usually costs much less per day.",
           "Book early – availability drops and prices rise close to holidays and big events.",
           "Read the terms – check the insurance cover, deposit, mileage limit and late-return rules before you sign.",
           "Ask about extra fees – fuel, Salik tolls, delivery, additional drivers and child seats.",
@@ -75,31 +75,8 @@ export const posts: BlogPost[] = [
       { h2: "5. Hatta" },
       { p: "About 1.5 hours from Dubai at the foot of the Hajar mountains. Visit the Hatta Honey Bee Garden, kayak at the dam, relax under the trees in Hatta Wadi Hub, or stay overnight at the Sedr Trailers resort." },
       { h2: "Which car should you choose?" },
-      { p: "Mountain roads are paved and easy for any car, but an SUV like the Toyota Land Cruiser or Mazda CX-30 gives extra comfort and luggage space for a group. For two people, an economical sedan keeps fuel costs low. Remember that off-road and desert driving is not allowed in our rental cars." },
-      { tip: "Planning a longer trip? Weekly rates work out much cheaper than paying day by day." },
-    ],
-  },
-  {
-    slug: "a-guide-to-renting-a-luxury-car-in-dubai",
-    title: "A Guide to Renting a Luxury Car in Dubai",
-    description:
-      "How to choose, book and enjoy a luxury car rental in Dubai – picking the model, what to confirm before you book, documents and the rental agreement.",
-    date: "2023-01-24",
-    updated: "2026-11-16",
-    readMinutes: 3,
-    body: [
-      { p: "A luxury car turns a business meeting, wedding or holiday in Dubai into something memorable. It is also more comfortable and, for many occasions, simply the right impression to make. Here is what to think about before you book." },
-      { h2: "1. Choose the right model" },
-      { p: "Think about the occasion. A Rolls-Royce Phantom is the classic choice for weddings and VIP guests, the Ghost is more relaxed and easy to drive yourself, and the Cullinan SUV adds space for passengers and luggage." },
-      { h2: "2. Confirm the price and terms first" },
-      { p: "Luxury cars have higher rates and deposits than everyday cars. Before you book, confirm the total price, the deposit, the daily mileage allowance and the extra-kilometre charge." },
-      { h2: "3. Share your dates, times and locations" },
-      { p: "When you reserve, give us the pick-up and drop-off dates and times, and where you want the car delivered – your hotel, home, office or the airport. We'll confirm everything on WhatsApp." },
-      { h2: "4. Read the rental agreement" },
-      { p: "The agreement sets out the rules of the rental, including who is allowed to drive. Only drivers named on the agreement may drive the car, so add anyone else before you set off." },
-      { h2: "5. Bring the right documents" },
-      { p: "Residents need a UAE driving licence and Emirates ID; visitors need their passport, visa, home licence and, for some countries, an International Driving Permit. See our FAQ for the full list." },
-      { tip: "Most details can be agreed before you even land in Dubai – message us your dates and we'll have the car ready." },
+      { p: "Mountain roads are paved and easy for any car, but an SUV or MPV like the Toyota Land Cruiser or Mitsubishi Xpander gives extra comfort and luggage space for a group. For two people, an economical sedan keeps fuel costs low. Remember that off-road and desert driving is not allowed in our rental cars." },
+      { tip: "Planning a longer stay? Our monthly rates work out much cheaper than paying day by day." },
     ],
   },
 ];

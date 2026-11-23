@@ -59,7 +59,7 @@ export const carContent: Record<string, CarContent> = {
     tagline: "Seven seats, serious road presence and room for the whole family.",
     description: [
       "The Land Cruiser VXR is the SUV most people picture when they think of the UAE: big, comfortable and confident on long highway drives to Abu Dhabi, Al Ain or the east coast.",
-      "With seven seats and a spacious cabin, it works well for families, groups of friends and business teams. Weekly and monthly rates make it good value for longer stays.",
+      "With seven seats and a spacious cabin, it works well for families, groups of friends and business teams. Monthly rates make it good value for longer stays.",
     ],
     highlights: ["409 hp", "7 seats", "Parking sensors", "Apple CarPlay and Android Auto"],
     featured: true,
@@ -85,7 +85,7 @@ export const carContent: Record<string, CarContent> = {
     tagline: "Quiet, quick and fully electric – no fuel stops.",
     description: [
       "Try electric driving in Dubai with the Tesla Model 3 Long Range. It is quick off the line, silent in traffic and comes with Tesla's large touchscreen and over-the-air features.",
-      "Charging stations are easy to find across Dubai's malls and residential areas, which makes the Model 3 a smart choice for city driving and weekly rentals.",
+      "Charging stations are easy to find across Dubai's malls and residential areas, which makes the Model 3 a smart choice for city driving and monthly rentals.",
     ],
     highlights: ["0–100 km/h in about 4.4 s", "Dual-motor all-wheel drive", "Parking sensors and rear camera", "Large touchscreen"],
     featured: true,
@@ -110,7 +110,7 @@ export const carContent: Record<string, CarContent> = {
     tagline: "Sharp styling and modern tech, available in four colours.",
     description: [
       "The JAC J7 is a stylish new sedan with a sloping liftback rear, a modern dashboard and a turbocharged engine that feels lively in city traffic.",
-      "Choose your colour – blue, red, black or white – and we will confirm availability on WhatsApp. Weekly and monthly rates make it one of the best-value cars in our fleet.",
+      "Choose your colour – blue, red, black or white – and we will confirm availability on WhatsApp. Monthly rates make it one of the best-value cars in our fleet.",
     ],
     highlights: ["Turbocharged engine", "Rear-view camera", "Parking sensors", "Alloy wheels", "Apple CarPlay and Android Auto"],
     featured: true,
@@ -172,7 +172,7 @@ export const carContent: Record<string, CarContent> = {
     tagline: "A comfortable, low-cost sedan for everyday driving.",
     description: [
       "The Nissan Sunny is a simple, comfortable sedan with generous rear legroom and a large boot. It keeps fuel costs low and is easy to drive for anyone new to Dubai roads.",
-      "Great value for daily, weekly and monthly rentals.",
+      "Great value for daily and monthly rentals.",
     ],
     highlights: ["Large boot", "Parking sensors", "Rear-view camera", "Seats 5"],
   },
@@ -181,7 +181,7 @@ export const carContent: Record<string, CarContent> = {
     bodyType: "Sedan",
     engine: "1.2 L, 3 cylinder",
     fuelType: "Petrol",
-    tagline: "Our most affordable car – from AED 99 a day.",
+    tagline: "Our most affordable car – ideal for city driving and monthly rentals.",
     description: [
       "The Mitsubishi Attrage is the lowest-cost way to get around Dubai. It is light on fuel, simple to drive and small enough to park almost anywhere.",
       "Perfect for budget travellers, short errands and long monthly rentals where every dirham counts.",

@@ -6,14 +6,14 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Logo } from "./icons";
 import MobileMenu from "./MobileMenu";
-import NavLinks, { type NavCategory } from "./NavLinks";
+import NavLinks from "./NavLinks";
 
 /**
  * Sticky header: logo on the left, menu on the right, no phone/WhatsApp buttons (they live in the sticky
  * contact bar and the mobile menu). White text always. Charcoal bar on every page – except over the home
  * video hero ([data-hero]), where it stays transparent until the hero has scrolled away.
  */
-export default function HeaderShell({ categories }: { categories: NavCategory[] }) {
+export default function HeaderShell() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   // home page: transparent over the video hero, charcoal once the hero has scrolled away
@@ -59,11 +59,11 @@ export default function HeaderShell({ categories }: { categories: NavCategory[] 
         </Link>
 
         <div className="ml-auto hidden lg:block">
-          <NavLinks categories={categories} onDark={onDark} />
+          <NavLinks onDark={onDark} />
         </div>
 
         <div className="ml-auto lg:hidden">
-          <MobileMenu categories={categories} />
+          <MobileMenu />
         </div>
       </div>
     </header>

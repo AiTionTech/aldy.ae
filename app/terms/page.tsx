@@ -28,13 +28,13 @@ export default function TermsPage() {
           <li>We do not take payments on this website.</li>
         </ul>
 
-        <h2>Rental period</h2>
+        <h2 id="rental-period" className="scroll-mt-24">Rental period</h2>
         <p>
           The rental runs from the agreed date and time of delivery or pick-up until the agreed date and time of return. Rental days are calculated on a 24-hour basis. You and Aldy may extend, shorten
           or end the rental by mutual agreement. A 2-hour grace period applies to returns; after that a full extra day is charged.
         </p>
 
-        <h2>Payment and security deposit</h2>
+        <h2 id="payment-and-deposit" className="scroll-mt-24">Payment and security deposit</h2>
         <ul>
           <li>The rental is paid when you receive the car, using one of the payment methods we accept in person.</li>
           <li>A refundable security deposit (pre-authorisation) is taken when you receive the car. It is held for 15 days after the return to cover traffic fines, Salik tolls and any other charges.</li>
@@ -48,7 +48,7 @@ export default function TermsPage() {
           <li>You may ask to change the dates of a confirmed booking by contacting our team. Changes are subject to availability and conditions apply.</li>
         </ul>
 
-        <h2>Drivers and licences</h2>
+        <h2 id="drivers-and-licences" className="scroll-mt-24">Drivers and licences</h2>
         <ul>
           <li>All drivers must be at least {site.minAge} years old.</li>
           <li>All drivers need a valid UAE driving licence, or a home country licence and/or International Driving Permit accepted in the UAE. We check licences before handing over the car. See the <Link href="/faq/">FAQ</Link> for the documents required.</li>
@@ -56,7 +56,7 @@ export default function TermsPage() {
           <li>Driving under the influence of alcohol or drugs is strictly prohibited. Insurance does not cover any resulting damage, which will be charged to the renter.</li>
         </ul>
 
-        <h2>Use of the vehicle</h2>
+        <h2 id="use-of-the-vehicle" className="scroll-mt-24">Use of the vehicle</h2>
         <ul>
           <li>Smoking is not allowed in our cars. A cleaning fee of AED 250 applies.</li>
           <li>The car must be returned in the condition it was received. A cleaning charge applies if it is returned dirty, stained or with food left inside.</li>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Lightbulb, MapPin, Phone, Truck } from "lucide-react";
-import { getCar, cheapestDay, type Car } from "@/lib/cars";
+import { getCar, cheapestDay, fleetLine, toCard, type Car } from "@/lib/cars";
 import { getLocation, locations, locationPath } from "@/lib/locations";
 import { formatAED } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!l) return {};
   return pageMeta({
     title: `Car Rental in ${l.name} – Delivery from ${formatAED(cheapestDay())}/day | Aldy Rent A Car`,
-    description: `Rent a car with delivery in ${l.name}. ${l.intro[0].split(". ")[0]}. Economy and luxury cars, booked on WhatsApp.`.slice(0, 300),
+    description: `Rent a car with delivery in ${l.name}. ${l.intro[0].split(". ")[0]}. City cars, SUVs and executive cars, booked on WhatsApp.`.slice(0, 300),
     path: locationPath(l),
   });
 }
@@ -60,7 +60,7 @@ export default async function LocationPage({ params }: Params) {
           <h2>Renting a car in {l.name}</h2>
           <p>{l.intro[1]}</p>
           <p>
-            Choose any car from our fleet – from the {formatAED(cheapestDay())}-a-day Mitsubishi Attrage to the Rolls-Royce Phantom – then send us your dates on WhatsApp. We confirm availability, the
+            Choose any car from our fleet – {fleetLine().replace(/^From/, "from")} – then send us your dates on WhatsApp. We confirm availability, the
             delivery time and the final price before you pay anything.
           </p>
         </div>
@@ -85,8 +85,8 @@ export default async function LocationPage({ params }: Params) {
       <section className="container-x">
         <h2 className="h-section">Popular cars in {l.name}</h2>
         <ul data-reveal-stagger className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {popular.map((c) => (
-            <li key={c.slug}>
+          {popular.map(toCard).map((c) => (
+            <li key={c.key}>
               <CarCard car={c} query={query} />
             </li>
           ))}

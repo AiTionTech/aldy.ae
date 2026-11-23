@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import StickyContactBar from "@/components/StickyContactBar";
 import ScrollReveal, { revealBootScript } from "@/components/ScrollReveal";
 import { site } from "@/lib/site";
+import { cheapestDay } from "@/lib/cars";
+import { formatAED } from "@/lib/format";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap", weight: ["600", "700", "800"] });
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Car Rental in Dubai | Aldy Rent A Car", template: "%s | Aldy Rent A Car" },
   description:
-    "Rent economy and luxury cars in Dubai from AED 99 a day. Choose your car online and book instantly on WhatsApp. Delivery to your home, hotel or the airport.",
+    `Rent sedans, SUVs and executive cars in Dubai from ${formatAED(cheapestDay())} a day. Choose your car online and book instantly on WhatsApp. Delivery to your home, hotel or the airport.`,
   applicationName: site.name,
   formatDetection: { telephone: false },
 };

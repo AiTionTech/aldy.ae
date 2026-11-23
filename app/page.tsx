@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Car as CarIcon, Clock, ShieldCheck, Sparkles, Truck, Wrench } from "lucide-react";
-import { cars, cheapestDay, getCar, toCard, type Car } from "@/lib/cars";
+import { cars, cheapestDay, fleetLine, getCar, toCard, type Car } from "@/lib/cars";
 import { faqs } from "@/content/faqs";
 import { formatAED } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
@@ -12,18 +12,21 @@ import FaqList from "@/components/FaqList";
 import CarCard from "@/components/CarCard";
 import VideoHero, { type HeroPoster, type HeroVideo } from "@/components/ui/video-hero";
 import Testimonials from "@/components/Testimonials";
+import TermsSummary from "@/components/TermsSummary";
+import BrandStrip from "@/components/BrandStrip";
+import { licenceUrl, videoCredits } from "@/content/video-credits";
 import { Squiggle } from "@/components/Decor";
 import { JsonLd, SectionHeading } from "@/components/common";
 import { WhatsAppIcon } from "@/components/icons";
 
 export const metadata = pageMeta({
-  title: `Car Rental Dubai from ${formatAED(cheapestDay())}/day – Economy & Luxury Cars | Aldy Rent A Car`,
-  description: `Rent a car in Dubai from ${formatAED(cheapestDay())} a day – Toyota, Mazda, Tesla, Mercedes-Benz and Rolls-Royce. Book in seconds on WhatsApp with delivery to your home, hotel or the airport.`,
+  title: `Car Rental Dubai from ${formatAED(cheapestDay())}/day – Sedans, SUVs & Executive Cars | Aldy Rent A Car`,
+  description: `Rent a car in Dubai from ${formatAED(cheapestDay())} a day – ${[...new Set(cars.map((c) => c.make))].slice(0, 5).join(", ")} and more. Book in seconds on WhatsApp with delivery to your home, hotel or the airport.`,
   path: "/",
 });
 
 const steps = [
-  { Icon: CarIcon, title: "Choose your car", text: "Browse our fleet, compare daily, weekly and monthly prices and pick your dates." },
+  { Icon: CarIcon, title: "Choose your car", text: "Browse our fleet, compare daily and monthly prices and pick your dates." },
   { Icon: WhatsAppIcon, title: "Send it on WhatsApp", text: "One tap sends your car, dates and location to our team. We confirm availability and the final price." },
   { Icon: Truck, title: "We deliver", text: "Your car arrives at your home, hotel, office or the airport. Pay on delivery – no online payment." },
 ];
@@ -43,15 +46,12 @@ export default function Home() {
     ? { src: hv.poster, srcSet: `${hv.posterSmall} 800w, ${hv.poster} ${hv.w}w`, w: hv.w, h: hv.h }
     : { src: heroCar.src, srcSet: `${heroCar.thumb} 600w, ${heroCar.md} 1000w, ${heroCar.src} ${heroCar.w}w`, w: heroCar.w, h: heroCar.h };
   const heroVideo: HeroVideo | undefined = hv ? { mp4: hv.mp4, mp4Mobile: hv.mp4Mobile } : undefined;
-  // featured cars on the home page (user choice 19 Nov 2026): row 1 = all luxury cars (most expensive first),
-  // row 2 = a spread of everyday cars
-  const luxury = cars.filter((c) => c.category === "luxury").sort((a, b) => b.price.day - a.price.day);
-  const everyday = ["toyota-land-cruiser", "mazda-cx30", "toyota-corolla"].map((slug) => getCar(slug)).filter((c): c is Car => Boolean(c));
-  const featured = [...luxury, ...everyday].map(toCard);
-  // hero line built from the data: cheapest car per day → most expensive car (e.g. Attrage → Rolls-Royce Phantom)
-  const byDay = [...cars].sort((a, b) => a.price.day - b.price.day);
-  const cheapest = byDay[0];
-  const priciest = byDay[byDay.length - 1];
+  // featured cars on the home page
+  // (fleet update 23 Nov 2026 – Rolls-Royce and Mazda removed): row 1 = premium, row 2 = everyday
+  const featured = ["toyota-land-cruiser", "mercedes-benz-c300", "tesla-model-3-long-range", "toyota-corolla", "toyota-yaris", "mitsubishi-attrage"]
+    .map((slug) => getCar(slug))
+    .filter((c): c is Car => Boolean(c))
+    .map(toCard);
   const homeFaqs = faqs.filter((f) => ["documents-required", "deposit", "fuel-salik", "minimum-age"].includes(f.slug));
 
   return (
@@ -67,7 +67,7 @@ export default function Home() {
           </span>
         </h1>
         <p className="hero-in-2 mt-6 max-w-xl text-lg leading-8 text-white/85">
-          From the {formatAED(cheapest.price.day)}-a-day {cheapest.name} to the {priciest.name}. Book in one WhatsApp tap.
+          {fleetLine()}. Book in one WhatsApp tap.
         </p>
         <div className="hero-in-3 mt-9 flex flex-wrap justify-center gap-3">
           <Link href="/cars/" className="group/btn btn-primary px-6 py-3.5">
@@ -81,13 +81,16 @@ export default function Home() {
         <div aria-hidden className="hidden sm:block sm:h-[109px]" />
       </VideoHero>
 
+      {/* BRANDS – one tile per make in the fleet, opens /cars/ filtered by make (user request 23 Nov 2026) */}
+      <BrandStrip />
+
       {/* CARS – featured car cards (same card as /cars/); photos change on their own */}
       <section className="pt-20">
         <div className="container-x">
           <SectionHeading
             eyebrow="Our fleet"
             title="Find your next car"
-            intro="Daily, weekly and monthly prices. Weekly and monthly rentals cost much less per day."
+            intro="Daily and monthly prices – monthly rentals cost much less per day."
             action={
               <Link href="/cars/" className="group/btn btn-ghost shrink-0">
                 View all cars <ArrowRight className="size-4 transition-transform duration-300 group-hover/btn:translate-x-1" aria-hidden />
@@ -96,7 +99,7 @@ export default function Home() {
           />
           <ul data-reveal-stagger className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((c) => (
-              <li key={c.slug}>
+              <li key={c.key}>
                 <CarCard car={c} />
               </li>
             ))}
@@ -169,6 +172,28 @@ export default function Home() {
           <FaqList items={homeFaqs} />
         </div>
       </section>
+
+      {/* TERMS – short summary, each point opens the full Terms page (user request 23 Nov 2026) */}
+      <TermsSummary />
+
+      {/* hero video photo credits – required by the CC BY 3.0 licence (content/video-credits.ts) */}
+      {videoCredits.length > 0 && (
+        <p className="container-x mt-10 text-xs leading-5 text-muted">
+          Background video photos (cropped and animated), via Wikimedia Commons:{" "}
+          {videoCredits.map((c, i) => (
+            <span key={c.source}>
+              <a href={c.source} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-ink">
+                {c.title}
+              </a>{" "}
+              by {c.author} (
+              <a href={licenceUrl[c.licence]} target="_blank" rel="noopener license" className="underline underline-offset-2 hover:text-ink">
+                {c.licence}
+              </a>
+              ){i < videoCredits.length - 1 ? "; " : "."}
+            </span>
+          ))}
+        </p>
+      )}
 
       <JsonLd data={businessSchema()} />
     </>

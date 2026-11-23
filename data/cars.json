@@ -2,7 +2,7 @@
   {
     "slug": "rolls-royce-phantom",
     "old_slug": "rolls-royce-phantom",
-    "status": "active",
+    "status": "draft",
     "name": "Rolls Royce Phantom",
     "make": "Rolls-Royce",
     "model": "Rolls-Royce Phantom",
@@ -17,11 +17,11 @@
     "bags": null,
     "fuel": "10 Km / liter",
     "price_aed": {
-      "day": 5500.0,
+      "day": 5500,
       "week": null,
       "month": null
     },
-    "deposit_aed": 5500.0,
+    "deposit_aed": 5500,
     "min_days": 1,
     "km_limit": "250 km / Day",
     "extra_km_fee": "30 AED / Extra Km",
@@ -51,7 +51,7 @@
   {
     "slug": "rolls-royce-cullinan",
     "old_slug": "rolls-royce-cullinan",
-    "status": "active",
+    "status": "draft",
     "name": "Rolls Royce Cullinan",
     "make": "Rolls-Royce",
     "model": "Rolls-Royce CULLINAN",
@@ -66,11 +66,11 @@
     "bags": null,
     "fuel": "10 Km / liter",
     "price_aed": {
-      "day": 4900.0,
+      "day": 4900,
       "week": null,
       "month": null
     },
-    "deposit_aed": 5500.0,
+    "deposit_aed": 5500,
     "min_days": 1,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -99,7 +99,7 @@
   {
     "slug": "rolls-royce-ghost",
     "old_slug": "rolls-royce-ghost",
-    "status": "active",
+    "status": "draft",
     "name": "Rolls Royce Ghost",
     "make": "Rolls-Royce",
     "model": "Rolls-Royce GHOST",
@@ -114,11 +114,11 @@
     "bags": null,
     "fuel": "10 Km / liter",
     "price_aed": {
-      "day": 4500.0,
+      "day": 4500,
       "week": null,
       "month": null
     },
-    "deposit_aed": 5500.0,
+    "deposit_aed": 5500,
     "min_days": 1,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -161,11 +161,11 @@
     "bags": 1,
     "fuel": "5.3 Km / liter",
     "price_aed": {
-      "day": 590.0,
-      "week": 4300.0,
-      "month": 14900.0
+      "day": 590,
+      "week": null,
+      "month": 14900
     },
-    "deposit_aed": 2500.0,
+    "deposit_aed": 2500,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "5 AED / Extra Km",
@@ -220,11 +220,11 @@
     "bags": 1,
     "fuel": "20 Km / liter",
     "price_aed": {
-      "day": 400.0,
-      "week": 2500.0,
-      "month": 7800.0
+      "day": 400,
+      "week": null,
+      "month": 7800
     },
-    "deposit_aed": 2000.0,
+    "deposit_aed": 2000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -279,11 +279,11 @@
     "bags": 1,
     "fuel": null,
     "price_aed": {
-      "day": 400.0,
-      "week": 3200.0,
-      "month": 9200.0
+      "day": 400,
+      "week": null,
+      "month": 9200
     },
-    "deposit_aed": 2000.0,
+    "deposit_aed": 2000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": null,
@@ -337,11 +337,11 @@
     "bags": 1,
     "fuel": "15 Km / liter",
     "price_aed": {
-      "day": 185.0,
-      "week": 1250.0,
-      "month": 2890.0
+      "day": 185,
+      "week": null,
+      "month": 2890
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -397,11 +397,11 @@
     "bags": 1,
     "fuel": "16.4 Km / liter",
     "price_aed": {
-      "day": 150.0,
-      "week": 830.0,
-      "month": 2400.0
+      "day": 150,
+      "week": null,
+      "month": 2400
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -453,11 +453,11 @@
     "bags": 1,
     "fuel": "20 Km / liter",
     "price_aed": {
-      "day": 150.0,
-      "week": 830.0,
-      "month": 2400.0
+      "day": 150,
+      "week": null,
+      "month": 2400
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -511,11 +511,11 @@
     "bags": 1,
     "fuel": "17.2 Km / liter",
     "price_aed": {
-      "day": 150.0,
-      "week": 830.0,
-      "month": 2400.0
+      "day": 150,
+      "week": null,
+      "month": 2400
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -567,11 +567,11 @@
     "bags": 1,
     "fuel": "15 Km / liter",
     "price_aed": {
-      "day": 150.0,
-      "week": 830.0,
-      "month": 2400.0
+      "day": 150,
+      "week": null,
+      "month": 2400
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -610,7 +610,7 @@
   {
     "slug": "mazda-cx30",
     "old_slug": "mazda-cx30",
-    "status": "active",
+    "status": "draft",
     "name": "Mazda CX30",
     "make": "Mazda",
     "model": "Mazda CX30",
@@ -625,11 +625,11 @@
     "bags": 1,
     "fuel": "20 Km / liter",
     "price_aed": {
-      "day": 150.0,
-      "week": 900.0,
-      "month": 3250.0
+      "day": 150,
+      "week": null,
+      "month": 3250
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -686,11 +686,11 @@
     "bags": 1,
     "fuel": "20.5 Km / liter",
     "price_aed": {
-      "day": 135.0,
-      "week": 830.0,
-      "month": 2100.0
+      "day": 99,
+      "week": null,
+      "month": 1560
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -747,11 +747,11 @@
     "bags": 1,
     "fuel": "45 Km / liter",
     "price_aed": {
-      "day": 135.0,
-      "week": 830.0,
-      "month": 1800.0
+      "day": 135,
+      "week": null,
+      "month": 1800
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -801,11 +801,11 @@
     "bags": 1,
     "fuel": "9.48 Km / liter",
     "price_aed": {
-      "day": 125.0,
-      "week": 750.0,
-      "month": 2390.0
+      "day": 99,
+      "week": null,
+      "month": 1780
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -861,11 +861,11 @@
     "bags": 1,
     "fuel": "17.5 Km / liter",
     "price_aed": {
-      "day": 105.0,
-      "week": 625.0,
-      "month": 1790.0
+      "day": 72,
+      "week": null,
+      "month": 1430
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -922,11 +922,11 @@
     "bags": 1,
     "fuel": "20 Km / liter",
     "price_aed": {
-      "day": 99.0,
-      "week": 650.0,
-      "month": 1599.0
+      "day": 69,
+      "week": null,
+      "month": 1385
     },
-    "deposit_aed": 1000.0,
+    "deposit_aed": 1000,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -984,11 +984,11 @@
     "bags": 1,
     "fuel": "15 Km / liter",
     "price_aed": {
-      "day": 190.0,
-      "week": 1140.0,
-      "month": 3300.0
+      "day": 190,
+      "week": null,
+      "month": 3300
     },
-    "deposit_aed": 1500.0,
+    "deposit_aed": 1500,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",
@@ -1038,11 +1038,11 @@
     "bags": 1,
     "fuel": "16.3 Km / liter",
     "price_aed": {
-      "day": 170.0,
-      "week": 1020.0,
-      "month": 2999.0
+      "day": 170,
+      "week": null,
+      "month": 2999
     },
-    "deposit_aed": 1500.0,
+    "deposit_aed": 1500,
     "min_days": 2,
     "km_limit": "250 km / Day",
     "extra_km_fee": "0.5 AED / Extra Km",

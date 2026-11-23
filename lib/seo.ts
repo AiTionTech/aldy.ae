@@ -9,7 +9,7 @@ type PageMeta = {
   type?: "website" | "article";
 };
 
-const DEFAULT_IMAGE = "/images/cars/rolls-royce-cullinan/1.webp";
+const DEFAULT_IMAGE = "/images/cars/toyota-land-cruiser/1.webp";
 
 export function pageMeta({ title, description, path, image = DEFAULT_IMAGE, type = "website" }: PageMeta): Metadata {
   return {

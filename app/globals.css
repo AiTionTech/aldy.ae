@@ -262,3 +262,29 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Home brand strip (components/BrandStrip.tsx): two copies of the list slide left forever; pauses on hover/focus.
+   Reduced motion: no animation, the first copy wraps as a static row. */
+@keyframes brand-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.brand-track {
+  animation: brand-scroll 32s linear infinite;
+}
+.brand-marquee:hover .brand-track,
+.brand-marquee:focus-within .brand-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .brand-track > [aria-hidden="true"] {
+    display: none;
+  }
+}

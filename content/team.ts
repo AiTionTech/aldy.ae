@@ -16,11 +16,11 @@ export type TeamMember = {
   linkedinLabel?: string;
 };
 
-// Names and roles from the client (23 Nov 2026). Mohamed has no photo yet – an initials avatar is shown.
+// Names and roles from the client (23 Nov 2026). Mudassar Ahmed has no photo yet – a generic person avatar is shown.
 export const team: TeamMember[] = [
   {
-    slug: "mohamed",
-    name: "Mohamed",
+    slug: "mudassar-ahmed",
+    name: "Mudassar Ahmed",
     role: "Managing Director",
     bio: "Leads Aldy Rent A Car and looks after our fleet, partners and the way we serve every customer.",
     // His own LinkedIn URL is not known yet → the company page for now (TODO: replace)

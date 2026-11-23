@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, DoorOpen, FileText, Fuel, Gauge, Luggage, Settings2, ShieldCheck, Users, Wallet } from "lucide-react";
-import { cars, carsInCategory, categories, getCar, relatedCars, toShowcase, type Car, type Category } from "@/lib/cars";
+import { cars, carsInCategory, categories, getCar, relatedCars, toCard, toCards, toShowcase, type Car, type Category } from "@/lib/cars";
 import { locationNames } from "@/lib/locations";
 import { formatAED } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
@@ -29,14 +29,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     const list = carsInCategory(slug);
     const from = Math.min(...list.map((c) => c.price.day));
     return pageMeta({
-      title:
-        slug === "luxury"
-          ? `Luxury Car Rental Dubai – Rolls-Royce from ${formatAED(from)}/day | Aldy Rent A Car`
-          : `Economy Car Rental Dubai – from ${formatAED(from)}/day | Aldy Rent A Car`,
-      description:
-        slug === "luxury"
-          ? `Rent a Rolls-Royce Phantom, Ghost or Cullinan in Dubai from ${formatAED(from)} a day. Delivered to your hotel or home – book on WhatsApp.`
-          : `Affordable car rental in Dubai from ${formatAED(from)} a day: ${list.slice(-4).map((c) => c.name).join(", ")} and more. Daily, weekly and monthly rates.`,
+      title: `Economy Car Rental Dubai – from ${formatAED(from)}/day | Aldy Rent A Car`,
+      description: `Affordable car rental in Dubai from ${formatAED(from)} a day: ${list.slice(-4).map((c) => c.name).join(", ")} and more. Daily and monthly rates.`,
       path: `/cars/${slug}/`,
       image: list[0]?.images[0]?.src,
     });
@@ -64,7 +58,6 @@ export default async function Page({ params }: Params) {
 function CategoryPage({ category }: { category: Category }) {
   const meta = categories[category];
   const list = carsInCategory(category);
-  const other: Category = category === "luxury" ? "economy" : "luxury";
   return (
     <>
       <PageHeader
@@ -73,22 +66,19 @@ function CategoryPage({ category }: { category: Category }) {
           { name: meta.label, path: `/cars/${category}/` },
         ]}
         eyebrow={`${list.length} cars`}
-        title={category === "luxury" ? "Luxury car rental in Dubai" : "Economy car rental in Dubai"}
+        title="Economy car rental in Dubai"
         intro={meta.intro}
       />
       <section className="container-x py-12">
         <h2 className="sr-only">{meta.title}</h2>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((c, i) => (
-            <li key={c.slug}>
+          {list.flatMap(toCards).map((c, i) => (
+            <li key={c.key}>
               <CarCard car={c} priority={i < 3} />
             </li>
           ))}
         </ul>
         <div className="mt-12 flex flex-wrap gap-3">
-          <Link href={`/cars/${other}/`} className="btn-ghost">
-            See {categories[other].label.toLowerCase()} cars
-          </Link>
           <Link href="/cars/" className="btn-ghost">
             All cars
           </Link>
@@ -112,9 +102,10 @@ function CarPage({ car }: { car: Car }) {
     ...(car.bags ? [{ Icon: Luggage, label: "Bags", value: car.bags }] : []),
     ...(car.engine ? [{ Icon: Gauge, label: "Engine", value: car.engine }] : []),
   ];
+  // no weekly prices since 23 Nov 2026 (client gives day + month) – the weekly row only shows if one is set again
   const priceRows: [string, number | null][] = [
     ["Daily", car.price.day],
-    ["Weekly", car.price.week],
+    ...(car.price.week != null ? [["Weekly", car.price.week] as [string, number]] : []),
     ["Monthly", car.price.month],
   ];
   const related = relatedCars(car);
@@ -125,7 +116,6 @@ function CarPage({ car }: { car: Car }) {
         <Breadcrumbs
           items={[
             { name: "Cars", path: "/cars/" },
-            { name: categories[car.category].label, path: `/cars/${car.category}/` },
             { name: car.name, path: `/cars/${car.slug}/` },
           ]}
         />
@@ -285,8 +275,8 @@ function CarPage({ car }: { car: Car }) {
           You may also like
         </h2>
         <ul data-reveal-stagger className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map((c) => (
-            <li key={c.slug}>
+          {related.map(toCard).map((c) => (
+            <li key={c.key}>
               <CarCard car={c} />
             </li>
           ))}

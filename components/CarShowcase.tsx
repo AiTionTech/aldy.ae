@@ -12,6 +12,14 @@ export default function CarShowcase({ car, locations, children }: { car: Showcas
   const colour = car.colours?.[colourIdx];
   const images = colour?.images ?? car.images;
 
+  // ?colour=red (from a per-colour card on /cars/) opens the page on that colour – client only, the page is static HTML
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("colour")?.toLowerCase();
+    const i = want ? (car.colours?.findIndex((c) => c.name.toLowerCase() === want) ?? -1) : -1;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydration from the URL
+    if (i > 0) setColourIdx(i);
+  }, [car.colours]);
+
   // photos rendered so far (stacked + cross-faded); the first one is server-rendered
   const [seen, setSeen] = useState<string[]>([]);
   const gallery = useRef<HTMLDivElement>(null);
@@ -79,8 +87,8 @@ export default function CarShowcase({ car, locations, children }: { car: Showcas
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
       <div className="min-w-0">
         {/* ONE frame size for every car and photo: 4:3, as wide as the column allows, height within the screen
-            (100svh − header). 98 of the 118 photos are 4:3 and fill it exactly; the few other shapes (blue JAC J7,
-            Rolls-Royce) are centre-cropped to fit (user choice 19 Nov 2026). Replace them with 4:3 photos when possible. */}
+            (100svh − header). Almost all photos are 4:3 and fill it exactly; the few other shapes (blue JAC J7)
+            are centre-cropped to fit (user choice 19 Nov 2026). Replace them with 4:3 photos when possible. */}
         <div
           ref={gallery}
           className="relative grid overflow-hidden rounded-3xl bg-sand lg:max-w-[calc((100svh-7rem)*4/3)]"

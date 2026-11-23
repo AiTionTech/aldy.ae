@@ -1,7 +1,7 @@
 # Old aldy.ae (WordPress) addresses -> new site. Cloudflare Pages _redirects format: <from> <to> <status>
-/product/rolls-royce-phantom/ /cars/rolls-royce-phantom/ 301
-/product/rolls-royce-cullinan/ /cars/rolls-royce-cullinan/ 301
-/product/rolls-royce-ghost/ /cars/rolls-royce-ghost/ 301
+/product/rolls-royce-phantom/ /cars/ 301
+/product/rolls-royce-cullinan/ /cars/ 301
+/product/rolls-royce-ghost/ /cars/ 301
 /product/toyota-land-cruiser-car-for-rent/ /cars/toyota-land-cruiser/ 301
 /product/mercedes-benz-c300/ /cars/mercedes-benz-c300/ 301
 /product/tesla-model-3-long-range/ /cars/tesla-model-3-long-range/ 301
@@ -10,7 +10,7 @@
 /product/jac-j7-red/ /cars/jac-j7/ 301
 /product/jac-j7-black/ /cars/jac-j7/ 301
 /product/jac-j7-white/ /cars/jac-j7/ 301
-/product/mazda-cx30/ /cars/mazda-cx30/ 301
+/product/mazda-cx30/ /cars/ 301
 /product/toyota-yaris/ /cars/toyota-yaris/ 301
 /product/mg5-std-for-rent-monthly/ /cars/mg5/ 301
 /product/toyota-corolla-monthy-car-rental-dubai/ /cars/toyota-corolla/ 301
@@ -19,8 +19,8 @@
 /product/mg-gt5/ /cars/ 301
 /product/rent-toyota-rush/ /cars/ 301
 /product-category/economic-car/ /cars/economy/ 301
-/product-category/luxury-car/ /cars/luxury/ 301
-/luxury-cars/ /cars/luxury/ 301
+/product-category/luxury-car/ /cars/economy/ 301
+/luxury-cars/ /cars/economy/ 301
 /shop/ /cars/ 301
 /shop/* /cars/ 301
 /our-cars/ /cars/ 301
@@ -81,9 +81,9 @@
 /location/souk-al-marfa/ /locations/souk-al-marfa/ 301
 /location/sports-city/ /locations/sports-city/ 301
 /location/umm-suqeim/ /locations/umm-suqeim/ 301
-/blogs/a-guide-to-renting-a-luxury-car-in-dubai/ /blog/a-guide-to-renting-a-luxury-car-in-dubai/ 301
-/blogs/aldyrentacar/ /blog/a-guide-to-renting-a-luxury-car-in-dubai/ 301
-/blogs/learn-more-about-rent-a-car/ /blog/a-guide-to-renting-a-luxury-car-in-dubai/ 301
+/blogs/a-guide-to-renting-a-luxury-car-in-dubai/ /blog/ 301
+/blogs/aldyrentacar/ /blog/ 301
+/blogs/learn-more-about-rent-a-car/ /blog/ 301
 /blogs/the-story-of-the-great-v6-engine-how-it-became-so-powerful/ /blog/ 301
 /blogs/road-trips-from-dubai/ /blog/road-trips-from-dubai/ 301
 /blogs/quick-rental-car-tips/ /blog/quick-rental-car-tips/ 301
@@ -97,3 +97,10 @@
 /cars/jac-j7-red/ /cars/jac-j7/ 301
 /cars/jac-j7-black/ /cars/jac-j7/ 301
 /cars/jac-j7-white/ /cars/jac-j7/ 301
+# Fleet update 23 Nov 2026: Rolls-Royce + Mazda removed, Luxury category dropped, luxury blog post removed
+/cars/luxury/ /cars/economy/ 301
+/cars/rolls-royce-phantom/ /cars/ 301
+/cars/rolls-royce-ghost/ /cars/ 301
+/cars/rolls-royce-cullinan/ /cars/ 301
+/cars/mazda-cx30/ /cars/ 301
+/blog/a-guide-to-renting-a-luxury-car-in-dubai/ /blog/ 301

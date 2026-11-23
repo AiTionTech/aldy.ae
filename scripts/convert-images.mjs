@@ -14,7 +14,6 @@ const cars = JSON.parse(await fs.readFile(path.join(ROOT, "data/cars.json"), "ut
 
 // Blog covers: new slug -> original file (the road-trips original is missing from the uploads zip)
 const BLOG = {
-  "a-guide-to-renting-a-luxury-car-in-dubai": "wp-content/uploads/2023/01/sonnie-hiles-PUBt7UPbJFY-unsplash-1-2.jpg",
   "road-trips-from-dubai": "wp-content/uploads/2023/09/rental-car-tips.webp",
   "quick-rental-car-tips": "wp-content/uploads/2023/09/marius-muresan-hcn12YN0ckM-unsplash-scaled.webp",
 };
@@ -38,7 +37,7 @@ async function convert(src, dest, { width = 1600, quality = 80, thumb = true } =
   return { w: out.width, h: out.height, kb: Math.round(out.size / 1024) };
 }
 
-const manifest = { cars: {}, blog: {}, hero: null, team: {} };
+const manifest = { cars: {}, blog: {}, team: {} };
 let total = 0;
 
 for (const car of cars.filter((c) => c.status === "active")) {
@@ -62,34 +61,7 @@ for (const [slug, rel] of Object.entries(BLOG)) {
   total++;
 }
 
-// Hero: Rolls-Royce Phantom studio shot on white → transparent cut-out (flood fill from the edges only,
-// so white highlights on the car itself stay opaque). Avoids a costly CSS mix-blend-mode on the hero.
-{
-  const src = path.join(UPLOADS, cars.find((c) => c.slug === "rolls-royce-phantom").images_old[0]);
-  const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const { width: W, height: H } = info;
-  const isBg = (i) => data[i] > 232 && data[i + 1] > 232 && data[i + 2] > 232;
-  const seen = new Uint8Array(W * H);
-  const stack = [];
-  for (let x = 0; x < W; x++) stack.push(x, (H - 1) * W + x);
-  for (let y = 0; y < H; y++) stack.push(y * W, y * W + W - 1);
-  while (stack.length) {
-    const p = stack.pop();
-    if (seen[p] || !isBg(p * 4)) continue;
-    seen[p] = 1;
-    data[p * 4 + 3] = 0;
-    const x = p % W;
-    if (x > 0) stack.push(p - 1);
-    if (x < W - 1) stack.push(p + 1);
-    if (p >= W) stack.push(p - W);
-    if (p < W * (H - 1)) stack.push(p + W);
-  }
-  const cut = await sharp(data, { raw: info }).trim().png().toBuffer();
-  const out = await sharp(cut).resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 82, alphaQuality: 90 }).toFile(path.join(OUT, "hero-phantom.webp"));
-  await sharp(cut).resize({ width: 640 }).webp({ quality: 78, alphaQuality: 85 }).toFile(path.join(OUT, "hero-phantom-640.webp"));
-  manifest.hero = { src: "/images/hero-phantom.webp", thumb: "/images/hero-phantom-640.webp", w: out.width, h: out.height };
-  console.log(`hero cut-out ${out.width}x${out.height} ${Math.round(out.size / 1024)} KB`);
-}
+// (The Rolls-Royce Phantom hero cut-out was removed with the Rolls-Royces – fleet update 23 Nov 2026.)
 
 // Team portraits for /about/: team_photos/<slug>.(jpg|jpeg|png|webp) → 4:5 portrait crop (top-aligned, keeps the head).
 // Best results: a head-and-shoulders photo on a plain background (Atheef's was cut out onto a grey studio backdrop, 23 Nov 2026).

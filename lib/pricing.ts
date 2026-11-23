@@ -14,12 +14,17 @@ export function rentalDays(from: string, to: string): number {
 
 /**
  * Estimated rental price (HANDOVER §6.3):
- *  - under 7 days: days × day price (never more than one week's price)
- *  - 7–27 days: weekly rate pro-rated per day (never more than one month's price)
+ *  - no weekly price (all cars since 23 Nov 2026 – client gives day + month only):
+ *    under 28 days = days × day price, never more than one month's price
+ *  - with a weekly price: under 7 days = days × day price (max one week); 7–27 days = weekly rate pro-rated (max one month)
  *  - 28–30 days: one month; longer: monthly rate pro-rated per day
  */
 export function estimatePrice(p: Prices, days: number): Estimate | null {
   if (days < 1) return null;
+  if (p.week == null && days < 28) {
+    const total = p.month != null ? Math.min(days * p.day, p.month) : days * p.day;
+    return { kind: "price", total, basis: "daily" };
+  }
   if (days < 7) {
     const total = p.week != null ? Math.min(days * p.day, p.week) : days * p.day;
     return { kind: "price", total, basis: "daily" };

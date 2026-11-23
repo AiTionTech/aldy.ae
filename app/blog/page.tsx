@@ -5,7 +5,7 @@ import BlogCard from "@/components/BlogCard";
 
 export const metadata = pageMeta({
   title: "Dubai Car Rental Blog – Tips, Road Trips & Guides | Aldy Rent A Car",
-  description: "Practical car rental tips, road trips from Dubai and a guide to renting a luxury car – from the team at Aldy Rent A Car.",
+  description: "Practical car rental tips and road trips from Dubai – from the team at Aldy Rent A Car.",
   path: "/blog/",
 });
 
