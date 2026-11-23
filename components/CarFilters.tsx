@@ -66,7 +66,9 @@ export default function CarFilters({ cars, makes }: { cars: CardCar[]; makes: st
 
   return (
     <>
-      <div className="sticky top-16 z-20 -mx-4 border-b border-line bg-canvas/95 px-4 py-3 sm:mx-0 sm:rounded-2xl sm:border sm:px-4">
+      {/* pinned only on desktop (one slim row). On phones/tablets it wraps to several rows and would cover a
+          quarter of the screen while scrolling, so it scrolls away with the page (user choice 23 Nov 2026). */}
+      <div className="relative z-20 -mx-4 border-b border-line bg-canvas px-4 py-3 sm:mx-0 sm:rounded-2xl sm:border sm:bg-white sm:px-4 lg:sticky lg:top-16 lg:shadow-card">
         <div className="flex flex-wrap items-center gap-2">
           <SlidersHorizontal className="hidden size-4 text-muted sm:block" aria-hidden />
           <div role="group" aria-label="Category" className="flex rounded-full bg-canvas p-1">

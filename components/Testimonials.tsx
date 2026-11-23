@@ -32,7 +32,7 @@ export default function Testimonials({ reviews, rating, reviewsUrl }: { reviews:
       className="container-x mt-24 py-4"
       badgeText={`${rating} ★ on Google`}
       title="What our customers say"
-      subtitle="Real reviews from people who rented with Aldy Rent A Car, taken from our Google Business listing."
+      subtitle="Real reviews from people who rented with Aldy Rent A Car."
       testimonials={reviews.map((r) => ({
         id: r.name + r.date,
         name: r.name,
