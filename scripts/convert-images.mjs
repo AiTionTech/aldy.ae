@@ -91,7 +91,8 @@ for (const [slug, rel] of Object.entries(BLOG)) {
   console.log(`hero cut-out ${out.width}x${out.height} ${Math.round(out.size / 1024)} KB`);
 }
 
-// Team portraits for /about/: team_photos/<slug>.(jpg|jpeg|png|webp) → square crop around the face
+// Team portraits for /about/: team_photos/<slug>.(jpg|jpeg|png|webp) → 4:5 portrait crop (top-aligned, keeps the head).
+// Best results: a head-and-shoulders photo on a plain background (Atheef's was cut out onto a grey studio backdrop, 23 Nov 2026).
 
 {
   const dir = path.join(ROOT, "team_photos");
@@ -100,11 +101,10 @@ for (const [slug, rel] of Object.entries(BLOG)) {
     const slug = path.basename(file, path.extname(file)).toLowerCase();
     const src = path.join(dir, file);
     await fs.mkdir(path.join(OUT, "team"), { recursive: true });
-    // "attention" focuses the crop on the most interesting region (usually the face)
-    const square = (size) => sharp(src).rotate().resize(size, size, { fit: "cover", position: sharp.strategy.attention });
-    await square(800).webp({ quality: 80 }).toFile(path.join(OUT, "team", `${slug}.webp`));
-    await square(400).webp({ quality: 78 }).toFile(path.join(OUT, "team", `${slug}-400.webp`));
-    manifest.team[slug] = { src: `/images/team/${slug}.webp`, thumb: `/images/team/${slug}-400.webp`, w: 800, h: 800 };
+    const portrait = (w) => sharp(src).rotate().resize(w, Math.round((w * 5) / 4), { fit: "cover", position: "top" });
+    await portrait(800).webp({ quality: 82 }).toFile(path.join(OUT, "team", `${slug}.webp`));
+    await portrait(400).webp({ quality: 80 }).toFile(path.join(OUT, "team", `${slug}-400.webp`));
+    manifest.team[slug] = { src: `/images/team/${slug}.webp`, thumb: `/images/team/${slug}-400.webp`, w: 800, h: 1000 };
     console.log(`team: ${slug}`);
   }
 }

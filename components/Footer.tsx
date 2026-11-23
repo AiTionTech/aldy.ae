@@ -140,7 +140,8 @@ export default function Footer() {
 
       {/* bottom bar */}
       <div className="border-t border-footer-line bg-footer-bottom">
-        <div className="container-x flex flex-col gap-3 py-6 text-xs text-footer-muted sm:flex-row sm:items-center sm:justify-between">
+        {/* right padding on phones so the floating WhatsApp button never covers the text */}
+        <div className="container-x flex flex-col gap-3 py-6 pr-20 text-xs text-footer-muted sm:flex-row sm:items-center sm:justify-between md:pr-24">
           <p>
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>

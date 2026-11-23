@@ -106,7 +106,7 @@ export default function CardPhotos({ images, priority = false }: { images: CarIm
         ) : null,
       )}
       {count > 1 && (
-        <span className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5" aria-hidden>
+        <span className="absolute right-4 bottom-5 z-[1] flex gap-1.5" aria-hidden>
           {images.map((img, i) => (
             <span key={img.thumb} className={`h-1.5 rounded-full bg-white shadow-sm transition-all duration-300 ${i === active ? "w-4" : "w-1.5 opacity-60"}`} />
           ))}

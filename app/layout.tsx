@@ -28,7 +28,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // suppressHydrationWarning: the inline script below adds the "reveal" class before React hydrates
-    <html lang="en" className={`${jakarta.variable} ${bricolage.variable}`} suppressHydrationWarning>
+    // overflow-x-clip on <html> as well as <body>: some phone browsers ignore it on <body> alone and let the page
+    // scroll sideways. "clip" (not "hidden") keeps the sticky header and booking widget working.
+    <html lang="en" className={`${jakarta.variable} ${bricolage.variable} overflow-x-clip`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
       </head>

@@ -145,9 +145,10 @@ export function AnimatedTestimonials({
             </m.div>
 
             {/* Right: stacked cards (all in one grid cell) */}
-            <m.div variants={itemVariants} className="relative mx-2 w-full min-w-0 justify-self-center sm:mx-6 md:max-w-lg md:justify-self-end">
-              <span className="absolute -bottom-5 -left-5 size-24 rounded-3xl bg-brand-100" aria-hidden />
-              <span className="absolute -top-5 -right-5 size-24 rounded-3xl bg-brand-50" aria-hidden />
+            {/* no w-full on phones: w-full + side margins made the card wider than the screen (sideways scroll) */}
+            <m.div variants={itemVariants} className="relative mx-2 min-w-0 sm:mx-6 md:w-full md:max-w-lg md:justify-self-end">
+              <span className="absolute -bottom-2 -left-2 size-24 rounded-3xl bg-brand-100 sm:-bottom-5 sm:-left-5" aria-hidden />
+              <span className="absolute -top-2 -right-2 size-24 rounded-3xl bg-brand-50 sm:-top-5 sm:-right-5" aria-hidden />
 
               <div className="relative grid grid-cols-[minmax(0,1fr)]">
                 {testimonials.map((t, i) => {

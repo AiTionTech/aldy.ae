@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useState } from "react";
-import { CalendarDays, Info, Phone } from "lucide-react";
+import { ArrowRight, CalendarDays, Flag, Info, MapPin, Phone, UserRound } from "lucide-react";
 import { estimatePrice, rentalDays, type Prices } from "@/lib/pricing";
 import { addDays, formatAED, todayInDubai } from "@/lib/format";
 import { bookingLink } from "@/lib/whatsapp";
@@ -19,6 +19,14 @@ type Props = {
 };
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
+
+/*
+  Look adapted from the 21st.dev "Ride Booking Form" (ravikatiyar162): dark panel, pick-up / drop-off stacked in one
+  box joined by a dashed line, soft dark fields with icons. Charcoal + sand theme; booking logic unchanged.
+*/
+const row =
+  "flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 transition-colors focus-within:border-accent-500 focus-within:bg-white/[0.1] hover:bg-white/[0.09]";
+const input = "w-full bg-transparent text-base text-white outline-none [color-scheme:dark] placeholder:text-white/40 sm:text-sm";
 
 export default function BookingWidget({ carName, year, carPath, price, minDays, locations, colour }: Props) {
   const id = useId();
@@ -68,19 +76,23 @@ export default function BookingWidget({ carName, year, carPath, price, minDays, 
   };
 
   return (
-    <div className="rounded-3xl border border-line bg-white p-5 shadow-card sm:p-6">
-      <div className="flex items-baseline justify-between gap-2">
+    <div className="relative overflow-hidden rounded-3xl bg-charcoal p-5 text-white shadow-lift sm:p-6">
+      <span className="pointer-events-none absolute -top-16 -right-16 size-44 rounded-full border border-white/10" aria-hidden />
+      <div className="relative flex items-end justify-between gap-2">
         <p>
-          <span className="text-2xl font-bold text-accent-700">{formatAED(price.day)}</span>
-          <span className="text-sm text-muted"> / day</span>
+          <span className="block text-xs font-semibold tracking-[0.16em] text-white/60 uppercase">Book this car</span>
+          <span className="mt-1 block">
+            <span className="font-display text-3xl font-bold text-accent-500">{formatAED(price.day)}</span>
+            <span className="text-sm text-white/70"> / day</span>
+          </span>
         </p>
-        <p className="text-xs text-muted">
+        <p className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/85">
           Min. {minDays} {minDays === 1 ? "day" : "days"}
         </p>
       </div>
 
       <form
-        className="mt-5 space-y-3"
+        className="relative mt-5 space-y-3"
         onSubmit={(e) => {
           e.preventDefault();
           setShowErrors(true);
@@ -88,57 +100,76 @@ export default function BookingWidget({ carName, year, carPath, price, minDays, 
         }}
         noValidate
       >
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor={`${id}-from`} className="label">
-              Pick-up date
-            </label>
-            <input id={`${id}-from`} type="date" className="field px-3" value={from} min={today || undefined} onChange={(e) => onFromChange(e.target.value)} required />
+        {/* pick-up → drop-off in one box, joined by a dashed line */}
+        <div className="relative rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-1">
+          <span className="absolute top-8 bottom-8 left-[1.85rem] border-l border-dashed border-white/30" aria-hidden />
+          <div className="relative flex items-center gap-3 py-2.5">
+            <span className="z-[1] grid size-7 shrink-0 place-items-center rounded-full bg-accent-500 text-brand-700">
+              <CalendarDays className="size-3.5" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <label htmlFor={`${id}-from`} className="block text-xs font-medium text-white/60">
+                Pick-up date
+              </label>
+              <input id={`${id}-from`} type="date" className={input} value={from} min={today || undefined} onChange={(e) => onFromChange(e.target.value)} required />
+            </div>
           </div>
-          <div>
-            <label htmlFor={`${id}-to`} className="label">
-              Drop-off date
-            </label>
-            <input id={`${id}-to`} type="date" className="field px-3" value={to} min={from ? addDays(from, 1) : undefined} onChange={(e) => setTo(e.target.value)} required />
+          <hr className="ml-10 border-white/10" />
+          <div className="relative flex items-center gap-3 py-2.5">
+            <span className="z-[1] grid size-7 shrink-0 place-items-center rounded-full border border-white/25 bg-charcoal text-white">
+              <Flag className="size-3.5" aria-hidden />
+            </span>
+            <div className="min-w-0 flex-1">
+              <label htmlFor={`${id}-to`} className="block text-xs font-medium text-white/60">
+                Drop-off date
+              </label>
+              <input id={`${id}-to`} type="date" className={input} value={to} min={from ? addDays(from, 1) : undefined} onChange={(e) => setTo(e.target.value)} required />
+            </div>
           </div>
         </div>
 
-        <div>
-          <label htmlFor={`${id}-loc`} className="label">
-            Pick-up location <span className="font-normal">(optional)</span>
-          </label>
-          <select id={`${id}-loc`} className="field" value={location} onChange={(e) => setLocation(e.target.value)}>
-            <option value="">Choose an area…</option>
-            <option value="Aldy office, Garhoud">Aldy office, Garhoud</option>
-            {locations.map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-          </select>
+        <div className={row}>
+          <MapPin className="size-4 shrink-0 text-white/55" aria-hidden />
+          <div className="min-w-0 flex-1 py-2">
+            <label htmlFor={`${id}-loc`} className="block text-xs font-medium text-white/60">
+              Pick-up location <span className="font-normal text-white/45">(optional)</span>
+            </label>
+            <select id={`${id}-loc`} className={`${input} cursor-pointer`} value={location} onChange={(e) => setLocation(e.target.value)}>
+              <option value="">Choose an area…</option>
+              <option value="Aldy office, Garhoud">Aldy office, Garhoud</option>
+              {locations.map((l) => (
+                <option key={l} value={l}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        <div>
-          <label htmlFor={`${id}-name`} className="label">
-            Your name <span className="font-normal">(optional)</span>
-          </label>
-          <input id={`${id}-name`} type="text" className="field" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Sara Ahmed" maxLength={60} />
+        <div className={row}>
+          <UserRound className="size-4 shrink-0 text-white/55" aria-hidden />
+          <div className="min-w-0 flex-1 py-2">
+            <label htmlFor={`${id}-name`} className="block text-xs font-medium text-white/60">
+              Your name <span className="font-normal text-white/45">(optional)</span>
+            </label>
+            <input id={`${id}-name`} type="text" className={input} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Sara Ahmed" maxLength={60} />
+          </div>
         </div>
 
         <div aria-live="polite" className="min-h-6">
           {error && (showErrors || (from && to)) ? (
-            <p className="flex items-start gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700">
+            <p className="flex items-start gap-2 rounded-xl bg-red-500/15 px-3 py-2.5 text-sm text-red-200">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden /> {error}
             </p>
           ) : estimate ? (
-            <div className="rounded-2xl bg-canvas p-4">
+            <div className="rounded-2xl border border-accent-500/30 bg-accent-500/10 p-4">
               <div className="flex items-center justify-between text-sm">
-                <span className="flex items-center gap-2 text-muted">
+                <span className="flex items-center gap-2 text-white/80">
                   <CalendarDays className="size-4" aria-hidden /> {days} {days === 1 ? "day" : "days"}
                 </span>
-                <span className="text-lg font-bold text-accent-700">{estimate.kind === "price" ? formatAED(estimate.total) : "Ask for price"}</span>
+                <span className="text-xl font-bold text-accent-500">{estimate.kind === "price" ? formatAED(estimate.total) : "Ask for price"}</span>
               </div>
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1 text-xs text-white/65">
                 {estimate.kind === "price"
                   ? `Estimated price${estimate.basis !== "daily" ? ` (${estimate.basis} rate)` : ""} – final price confirmed on WhatsApp`
                   : "We'll send you our best long-term price on WhatsApp"}
@@ -147,13 +178,17 @@ export default function BookingWidget({ carName, year, carPath, price, minDays, 
           ) : null}
         </div>
 
-        <button type="submit" className="btn-wa w-full py-3.5 text-base" aria-disabled={!!error}>
+        <button type="submit" className="group btn-wa w-full py-3.5 text-base" aria-disabled={!!error}>
           <WhatsAppIcon className="size-5" /> Book on WhatsApp
+          <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
         </button>
-        <a href={site.phoneHref} className="btn-ghost w-full">
+        <a
+          href={site.phoneHref}
+          className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 py-3 text-sm font-semibold text-white transition-colors hover:border-white/35 hover:bg-white/10"
+        >
           <Phone className="size-4" aria-hidden /> Call {site.phoneDisplay}
         </a>
-        <p className="text-center text-xs text-muted">No payment online – pay when you receive the car.</p>
+        <p className="text-center text-xs text-white/60">No payment online – pay when you receive the car.</p>
       </form>
     </div>
   );

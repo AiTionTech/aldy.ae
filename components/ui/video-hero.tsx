@@ -112,7 +112,8 @@ export default function VideoHero({
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/70 to-transparent" />
       </div>
 
-      <div className="container-x relative flex min-h-[calc(86svh-4rem)] flex-col justify-center py-14 lg:py-20">
+      {/* phones: fill the whole screen below the header (no white strip); desktop: 86% of the screen */}
+      <div className="container-x relative flex min-h-[calc(100svh-4rem)] flex-col justify-center py-14 sm:min-h-[calc(86svh-4rem)] lg:py-20">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">{children}</div>
       </div>
 

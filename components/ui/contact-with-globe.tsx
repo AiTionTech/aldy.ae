@@ -7,15 +7,14 @@
   - the form has no server (static site): "Send on WhatsApp" opens WhatsApp with the message filled in,
     and "Send by email" opens the visitor's mail app
   - world map served from /geo/countries-110m.json (our own static file, not a third-party CDN)
-  - light "desert sunrise" theme colours, no dark-mode classes; Dubai marker on the globe
+  - layout (19-20 Nov 2026): form card with topic chips + office card with the globe; theme tokens only, Dubai marker
   - respects prefers-reduced-motion
 */
 
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { MotionConfig, motion } from "motion/react";
-import { ArrowRight, Mail, type LucideIcon } from "lucide-react";
-import * as SeparatorPrimitive from "@radix-ui/react-separator";
+import { ArrowRight, CalendarCheck, CheckCheck, Clock, Ellipsis, FileText, Mail, MapPin, MessageSquareText, Navigation, Phone, Star, Tag, Truck, UserRound } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons";
 import * as d3 from "d3";
 import { feature } from "topojson-client";
 import type { GeometryCollection, GeometryObject, Topology } from "topojson-specification";
@@ -23,7 +22,6 @@ import type { GeoPermissibleObjects } from "d3";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const smoothEase = [0.25, 0.1, 0.25, 1] as const;
 
 /* ------------------------------------------------------------------ */
 /* Globe                                                               */
@@ -492,92 +490,116 @@ export function GlobeWireframe({
     </div>
   );
 }
-
 /* ------------------------------------------------------------------ */
-/* Dotted separator                                                    */
-/* ------------------------------------------------------------------ */
-
-const FormDots = React.forwardRef<React.ComponentRef<typeof SeparatorPrimitive.Root>, React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root>>(
-  ({ className, orientation = "horizontal", decorative = true, ...props }, ref) => {
-    const isHorizontal = orientation === "horizontal";
-    return (
-      <SeparatorPrimitive.Root
-        ref={ref}
-        decorative={decorative}
-        orientation={orientation}
-        className={cn("flex shrink-0 items-center justify-center overflow-hidden", isHorizontal ? "w-full" : "h-full", className)}
-        {...props}
-      >
-        <div className={cn("relative", isHorizontal ? "h-4 w-full" : "h-full w-4")}>
-          <div
-            className="absolute inset-0 bg-repeat text-brand-200"
-            style={{
-              backgroundImage: "radial-gradient(circle, currentColor 0.8px, transparent 0.8px)",
-              backgroundSize: isHorizontal ? "6px 100%" : "100% 6px",
-              maskImage: isHorizontal
-                ? "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)"
-                : "linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)",
-            }}
-          />
-        </div>
-      </SeparatorPrimitive.Root>
-    );
-  },
-);
-FormDots.displayName = "FormDots";
-
-/* ------------------------------------------------------------------ */
-/* Contact section                                                     */
+/* Contact section: message form + office card with the globe          */
 /* ------------------------------------------------------------------ */
 
-export interface ContactLink {
-  icon: LucideIcon | React.ComponentType<{ className?: string }>;
-  label: string;
-  href: string;
-  external?: boolean;
+export interface ContactOffice {
+  name: string;
+  lines: string[];
+  support?: string;
+  rating?: number;
+  mapsUrl: string;
 }
 
 interface ContactWithGlobeProps {
-  title?: string;
-  subtitle?: string;
-  description?: string;
   className?: string;
-  /** contact channels shown next to the globe */
-  links?: ContactLink[];
   /** WhatsApp number in international format without "+" (e.g. 971506771216) – enables "Send on WhatsApp" */
   whatsappNumber?: string;
   /** e-mail address for "Send by email" */
   email?: string;
   /** page URL appended to the message so the team knows where it came from */
   pageUrl?: string;
+  office: ContactOffice;
+  /** optional link under the office card (e.g. delivery areas) */
+  extraLink?: { href: string; label: string };
   markers?: GlobeMarker[];
 }
 
-const fieldCls =
-  "w-full rounded-xl border border-line bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 outline-none transition-all duration-200 focus:border-brand-300 focus:ring-2 focus:ring-brand-100";
-const labelCls = "text-xs font-semibold tracking-widest text-muted uppercase";
+const TOPICS = [
+  { label: "Booking", icon: CalendarCheck },
+  { label: "Prices", icon: Tag },
+  { label: "Delivery", icon: Truck },
+  { label: "Documents", icon: FileText },
+  { label: "Other", icon: Ellipsis },
+] as const;
+
+type FieldKey = "name" | "phone" | "email" | "message";
+
+/* Floating-label field: the label sits inside the field and moves up when the field has focus or a value.
+   placeholder=" " is needed for the :placeholder-shown trick – the visible hint is the label itself. */
+function FloatField({
+  id,
+  label,
+  optional,
+  icon: Icon,
+  invalid,
+  multiline,
+  ...props
+}: {
+  id: string;
+  label: string;
+  optional?: boolean;
+  icon: React.ComponentType<{ className?: string }>;
+  invalid?: boolean;
+  multiline?: boolean;
+} & React.InputHTMLAttributes<HTMLInputElement> &
+  React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const base = cn(
+    "peer w-full rounded-2xl border bg-canvas pr-4 pl-11 text-base text-ink outline-none placeholder:text-transparent transition-[background-color,border-color,box-shadow] duration-200 hover:bg-brand-50 focus:bg-white focus:ring-4 sm:text-sm",
+    invalid ? "border-red-400 focus:border-red-500 focus:ring-red-500/15" : "border-transparent focus:border-brand-500 focus:ring-accent-500/25",
+  );
+  const shared = { id, placeholder: " ", "aria-invalid": invalid || undefined, ...props };
+  return (
+    <div className="relative">
+      {multiline ? (
+        <textarea {...(shared as React.TextareaHTMLAttributes<HTMLTextAreaElement>)} className={cn(base, "min-h-36 resize-y pt-7 pb-3")} />
+      ) : (
+        <input {...(shared as React.InputHTMLAttributes<HTMLInputElement>)} className={cn(base, "h-14 pt-5 pb-1.5")} />
+      )}
+      <label
+        htmlFor={id}
+        className={cn(
+          "pointer-events-none absolute left-11 top-2 text-xs font-medium text-muted transition-all duration-200 peer-focus:text-xs peer-focus:text-brand-600",
+          multiline
+            ? "peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-focus:top-2"
+            : "peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-sm peer-focus:top-2 peer-focus:translate-y-0",
+        )}
+      >
+        {label}
+        {optional && <span className="font-normal text-muted/80"> (optional)</span>}
+      </label>
+      <Icon
+        className={cn(
+          "pointer-events-none absolute left-4 size-4.5 text-muted transition-colors duration-200 peer-focus:text-brand-600",
+          multiline ? "top-4" : "top-1/2 -translate-y-1/2",
+        )}
+      />
+    </div>
+  );
+}
 
 export default function ContactWithGlobe({
-  title = "Contact us",
-  subtitle = "Contact",
-  description = "Questions about a car, prices or delivery? Send us a message and our team will get back to you.",
   className,
-  links = [],
   whatsappNumber,
   email,
   pageUrl,
+  office,
+  extraLink,
   markers = [{ coordinates: [25.2048, 55.2708], label: "Dubai" }],
 }: ContactWithGlobeProps) {
   const id = React.useId();
-  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
-  const [error, setError] = useState("");
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const [form, setForm] = useState<Record<FieldKey, string>>({ name: "", phone: "", email: "", message: "" });
+  const [topic, setTopic] = useState("");
+  const [error, setError] = useState<{ field: FieldKey; msg: string } | null>(null);
+  const set = (k: FieldKey) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
-    setError("");
+    if (error?.field === k) setError(null);
   };
 
   const body = [
     "Hello Aldy Rent A Car,",
+    ...(topic ? [`Topic: ${topic}`] : []),
     form.message.trim(),
     "",
     `Name: ${form.name.trim() || "____"}`,
@@ -586,185 +608,194 @@ export default function ContactWithGlobe({
     ...(pageUrl ? [`Sent from: ${pageUrl}`] : []),
   ].join("\n");
 
-  const validate = () => {
-    if (!form.name.trim()) return "Please enter your name.";
-    if (!form.message.trim()) return "Please write a short message.";
-    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) return "Please check your email address.";
-    return "";
+  const validate = (): { field: FieldKey; msg: string } | null => {
+    if (!form.name.trim()) return { field: "name", msg: "Please enter your name." };
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) return { field: "email", msg: "Please check your email address." };
+    if (!form.message.trim()) return { field: "message", msg: "Please write a short message." };
+    return null;
+  };
+
+  const check = () => {
+    const v = validate();
+    setError(v);
+    if (v) document.getElementById(`${id}-${v.field}`)?.focus();
+    return !v;
   };
 
   const sendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
-    const v = validate();
-    if (v) return setError(v);
-    if (whatsappNumber) window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(body)}`, "_blank", "noopener");
+    if (check() && whatsappNumber) window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(body)}`, "_blank", "noopener");
   };
 
   const sendEmail = () => {
-    const v = validate();
-    if (v) return setError(v);
-    if (email) window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Enquiry from ${form.name.trim()}`)}&body=${encodeURIComponent(body)}`;
+    if (!check() || !email) return;
+    const subject = `${topic ? `${topic} – ` : ""}Enquiry from ${form.name.trim()}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
+  const hasDraft = Boolean(form.name.trim() || form.message.trim() || topic);
+  const fieldProps = (k: FieldKey) => ({
+    id: `${id}-${k}`,
+    value: form[k],
+    onChange: set(k),
+    invalid: error?.field === k,
+    "aria-describedby": error?.field === k ? `${id}-error` : undefined,
+  });
+
   return (
-    <MotionConfig reducedMotion="user">
-      <section className={cn("relative w-full overflow-hidden py-20", className)}>
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-12 flex flex-col items-center gap-4 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: smoothEase }}
-              className="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5"
-            >
-              <span className="text-sm font-medium text-brand-700">{subtitle}</span>
-            </motion.div>
+    <section className={cn("container-x", className)}>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-5">
+        {/* ---------------- form ---------------- */}
+        <form
+          onSubmit={sendWhatsApp}
+          noValidate
+          aria-labelledby={`${id}-title`}
+          className="relative flex flex-col gap-7 overflow-hidden rounded-[2rem] border border-line bg-white p-5 shadow-card sm:p-8 lg:col-span-3"
+        >
+          {/* thin accent line along the top edge */}
+          <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-accent-500 via-accent-500/60 to-transparent" />
 
-            <motion.h2
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.15, ease: smoothEase }}
-              className="text-4xl font-bold tracking-tight text-ink md:text-5xl"
-            >
-              {title}
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.3, ease: smoothEase }}
-              className="max-w-md text-base text-muted"
-            >
-              {description}
-            </motion.p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p className="eyebrow">Send a message</p>
+              <h2 id={`${id}-title`} className="mt-2 text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+                Tell us what you need
+              </h2>
+              <p className="mt-2 max-w-md text-sm text-pretty text-muted">Your message opens in WhatsApp (or your email app) ready to send – nothing is stored on this website.</p>
+            </div>
+            <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#eef7f1] px-3 py-1.5 text-xs font-semibold text-wa">
+              <WhatsAppIcon className="size-3.5" /> Opens in WhatsApp
+            </span>
           </div>
 
-          <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 lg:grid-cols-2">
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.0, delay: 0.2, ease: smoothEase }}
-              className="flex flex-col gap-6"
-            >
-              <div className="flex flex-col gap-1">
-                <h3 className="text-xl font-semibold text-ink">Talk to our team</h3>
-                <p className="max-w-xs text-sm leading-relaxed text-muted">WhatsApp, call or email – whichever suits you. We deliver cars across Dubai and Sharjah.</p>
-              </div>
+          <fieldset>
+            <legend className="text-sm font-semibold text-ink">
+              What is it about? <span className="font-normal text-muted">(optional)</span>
+            </legend>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
+              {TOPICS.map(({ label, icon: Icon }) => (
+                <label
+                  key={label}
+                  className="group flex cursor-pointer items-center gap-2 rounded-2xl border border-line bg-white px-3 py-2.5 text-sm font-medium text-ink transition-[background-color,border-color,transform] duration-200 select-none hover:-translate-y-px hover:border-brand-300 has-checked:border-brand-600 has-checked:bg-brand-600 has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent-500 sm:flex-col sm:gap-1.5 sm:py-3.5"
+                >
+                  <input type="radio" name={`${id}-topic`} value={label} checked={topic === label} onChange={() => setTopic(label)} className="sr-only" />
+                  <Icon className="size-4.5 text-muted transition-colors group-has-checked:text-accent-500" aria-hidden />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
 
-              <div className="flex flex-col gap-3">
-                {links.map(({ icon: Icon, label, href, external }, i) => (
-                  <motion.a
-                    key={label + href}
-                    href={href}
-                    {...(external ? { target: "_blank", rel: "noopener" } : {})}
-                    initial={{ opacity: 0, x: -12 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.3 + i * 0.1, ease: smoothEase }}
-                    className="group flex w-fit items-center gap-3 text-sm font-medium text-ink/80 transition-colors duration-200 hover:text-brand-700"
-                  >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-line bg-white transition-all duration-200 group-hover:border-brand-200 group-hover:bg-brand-50">
-                      <Icon className="size-4 text-brand-600" />
-                    </span>
-                    {label}
-                  </motion.a>
+          <div className="flex flex-col gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <FloatField label="Full name" icon={UserRound} type="text" autoComplete="name" required {...fieldProps("name")} />
+              <FloatField label="Phone" optional icon={Phone} type="tel" autoComplete="tel" {...fieldProps("phone")} />
+            </div>
+            <FloatField label="Email" optional icon={Mail} type="email" autoComplete="email" {...fieldProps("email")} />
+            <FloatField label="Which car, which dates, and where?" icon={MessageSquareText} multiline rows={5} required {...fieldProps("message")} />
+          </div>
+
+          <div aria-live="polite" className="empty:-mt-7">
+            {error && (
+              <p id={`${id}-error`} className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700">
+                {error.msg}
+              </p>
+            )}
+          </div>
+
+          {/* live preview of what will be sent */}
+          {hasDraft && (
+            <div className="rounded-2xl bg-canvas p-4">
+              <p className="text-xs font-semibold tracking-[0.16em] text-muted uppercase">Preview</p>
+              <div className="mt-3 ml-auto w-fit max-w-[92%] rounded-2xl rounded-tr-sm bg-[#dcf3e3] px-4 py-3 text-sm leading-6 whitespace-pre-line text-ink shadow-sm">
+                {body.replace(/\nSent from: .*$/, "")}
+                <span className="mt-1 flex justify-end text-wa" aria-hidden>
+                  <CheckCheck className="size-4" />
+                </span>
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            {whatsappNumber && (
+              <Button type="submit" className="group h-13 w-full gap-2 rounded-full bg-wa px-8 text-base font-semibold text-white shadow-[0_10px_24px_-12px_rgb(15_122_64/0.7)] hover:-translate-y-px hover:bg-wa-dark sm:w-auto">
+                <WhatsAppIcon className="size-5" /> Send on WhatsApp
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Button>
+            )}
+            {email && (
+              <Button type="button" variant="ghost" onClick={sendEmail} className="h-13 w-full gap-2 rounded-full px-6 text-sm font-semibold text-ink hover:bg-brand-50 sm:w-auto">
+                <Mail className="size-4" /> Send by email instead
+              </Button>
+            )}
+          </div>
+        </form>
+
+        {/* ---------------- office card ---------------- */}
+        <aside aria-labelledby={`${id}-office`} className="overflow-hidden rounded-[2rem] border border-line bg-white shadow-card lg:col-span-2">
+          <div className="relative h-56 overflow-hidden bg-canvas text-brand-300">
+            <GlobeWireframe
+              className="absolute top-3 left-1/2 aspect-square w-[min(26rem,120%)] -translate-x-1/2"
+              variant="wireframesolid"
+              // centre slightly south of Dubai so the pin sits in the visible upper half of the globe
+              rotateToLocation={[-12, 55.27]}
+              autoRotate
+              autoRotateSpeed={0.08}
+              strokeWidth={0.6}
+              graticuleOpacity={0.12}
+              markers={markers}
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-white to-transparent" />
+          </div>
+
+          <div className="flex flex-col gap-5 p-6 sm:p-8">
+            <div>
+              <h2 id={`${id}-office`} className="flex items-center gap-2 text-xl font-bold">
+                <MapPin className="size-5 text-accent-700" aria-hidden /> Our office
+              </h2>
+              <address className="mt-3 text-sm leading-6 text-muted not-italic">
+                <span className="font-semibold text-ink">{office.name}</span>
+                {office.lines.map((l) => (
+                  <React.Fragment key={l}>
+                    <br />
+                    {l}
+                  </React.Fragment>
                 ))}
-              </div>
+              </address>
+            </div>
 
-              <div className="relative h-56 overflow-hidden text-brand-500">
-                <GlobeWireframe
-                  className="absolute top-0 left-0 aspect-square w-full max-w-full"
-                  variant="wireframesolid"
-                  // centre slightly south of Dubai so the Dubai pin sits in the visible upper half of the globe
-                  rotateToLocation={[-12, 55.27]}
-                  autoRotate
-                  autoRotateSpeed={0.08}
-                  strokeWidth={0.6}
-                  graticuleOpacity={0.12}
-                  markers={markers}
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-canvas to-transparent" />
-              </div>
-            </motion.div>
-
-            <motion.form
-              onSubmit={sendWhatsApp}
-              noValidate
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.0, delay: 0.35, ease: smoothEase }}
-              className="flex flex-col gap-5 rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8"
-              aria-label="Send a message"
-            >
-              <div>
-                <h3 className="mb-0.5 text-lg font-semibold text-ink">Send a message</h3>
-                <p className="text-sm text-muted">Your message opens in WhatsApp (or your email app) ready to send – nothing is stored on this website.</p>
-              </div>
-
-              <FormDots />
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor={`${id}-name`} className={labelCls}>
-                    Full name
-                  </label>
-                  <input id={`${id}-name`} type="text" autoComplete="name" required value={form.name} onChange={set("name")} placeholder="Your name" className={fieldCls} />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <label htmlFor={`${id}-phone`} className={labelCls}>
-                    Phone <span className="normal-case tracking-normal">(optional)</span>
-                  </label>
-                  <input id={`${id}-phone`} type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+971 5X XXX XXXX" className={fieldCls} />
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor={`${id}-email`} className={labelCls}>
-                  Email <span className="normal-case tracking-normal">(optional)</span>
-                </label>
-                <input id={`${id}-email`} type="email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="you@example.com" className={fieldCls} />
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor={`${id}-message`} className={labelCls}>
-                  Message
-                </label>
-                <textarea
-                  id={`${id}-message`}
-                  required
-                  rows={4}
-                  value={form.message}
-                  onChange={set("message")}
-                  placeholder="Which car, which dates, and where should we deliver it?"
-                  className={cn(fieldCls, "resize-none py-3")}
-                />
-              </div>
-
-              <div aria-live="polite">{error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}</div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                {whatsappNumber && (
-                  <Button type="submit" className="group h-11 rounded-full bg-wa px-6 text-sm font-semibold text-white hover:bg-wa-dark">
-                    Send on WhatsApp
-                    <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Button>
+            {(office.support || office.rating) && (
+              <ul className="flex flex-col gap-2.5 border-t border-line pt-5 text-sm">
+                {office.support && (
+                  <li className="flex items-center gap-2.5 text-ink">
+                    <Clock className="size-4 shrink-0 text-muted" aria-hidden /> {office.support}
+                  </li>
                 )}
-                {email && (
-                  <Button type="button" variant="outline" onClick={sendEmail} className="h-11 rounded-full px-6 text-sm font-semibold">
-                    <Mail className="size-4" /> Send by email
-                  </Button>
+                {office.rating && (
+                  <li className="flex items-center gap-2.5 text-ink">
+                    <Star className="size-4 shrink-0 fill-accent-500 text-accent-500" aria-hidden /> {office.rating} rating on Google
+                  </li>
                 )}
-              </div>
-            </motion.form>
+              </ul>
+            )}
+
+            <div className="flex flex-col gap-3">
+              <a href={office.mapsUrl} target="_blank" rel="noopener" className="btn-primary w-full justify-center">
+                <Navigation className="size-4" aria-hidden /> Get directions
+              </a>
+              {extraLink && (
+                <a
+                  href={extraLink.href}
+                  className="group inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-ink underline-offset-4 hover:underline"
+                >
+                  {extraLink.label}
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+                </a>
+              )}
+            </div>
           </div>
-        </div>
-      </section>
-    </MotionConfig>
+        </aside>
+      </div>
+    </section>
   );
 }
-

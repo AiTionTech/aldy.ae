@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Car as CarIcon, Clock, ShieldCheck, Sparkles, Truck, Wrench } from "lucide-react";
-import { cheapestDay, getCar, toCard, type Car } from "@/lib/cars";
+import { cars, cheapestDay, getCar, toCard, type Car } from "@/lib/cars";
 import { faqs } from "@/content/faqs";
 import { formatAED } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
@@ -43,11 +43,15 @@ export default function Home() {
     ? { src: hv.poster, srcSet: `${hv.posterSmall} 800w, ${hv.poster} ${hv.w}w`, w: hv.w, h: hv.h }
     : { src: heroCar.src, srcSet: `${heroCar.thumb} 600w, ${heroCar.md} 1000w, ${heroCar.src} ${heroCar.w}w`, w: heroCar.w, h: heroCar.h };
   const heroVideo: HeroVideo | undefined = hv ? { mp4: hv.mp4, mp4Mobile: hv.mp4Mobile } : undefined;
-  // featured cars on the home page: a spread from everyday to luxury
-  const featured = ["mazda-cx30", "toyota-corolla", "mitsubishi-xpander", "tesla-model-3-long-range", "toyota-land-cruiser", "rolls-royce-cullinan"]
-    .map((slug) => getCar(slug))
-    .filter((c): c is Car => Boolean(c))
-    .map(toCard);
+  // featured cars on the home page (user choice 19 Nov 2026): row 1 = all luxury cars (most expensive first),
+  // row 2 = a spread of everyday cars
+  const luxury = cars.filter((c) => c.category === "luxury").sort((a, b) => b.price.day - a.price.day);
+  const everyday = ["toyota-land-cruiser", "mazda-cx30", "toyota-corolla"].map((slug) => getCar(slug)).filter((c): c is Car => Boolean(c));
+  const featured = [...luxury, ...everyday].map(toCard);
+  // hero line built from the data: cheapest car per day → most expensive car (e.g. Attrage → Rolls-Royce Phantom)
+  const byDay = [...cars].sort((a, b) => a.price.day - b.price.day);
+  const cheapest = byDay[0];
+  const priciest = byDay[byDay.length - 1];
   const homeFaqs = faqs.filter((f) => ["documents-required", "deposit", "fuel-salik", "minimum-age"].includes(f.slug));
 
   return (
@@ -62,7 +66,9 @@ export default function Home() {
             <Squiggle />
           </span>
         </h1>
-        <p className="hero-in-2 mt-6 max-w-xl text-lg leading-8 text-white/85">Economy to Rolls-Royce – book in one WhatsApp tap.</p>
+        <p className="hero-in-2 mt-6 max-w-xl text-lg leading-8 text-white/85">
+          From the {formatAED(cheapest.price.day)}-a-day {cheapest.name} to the {priciest.name}. Book in one WhatsApp tap.
+        </p>
         <div className="hero-in-3 mt-9 flex flex-wrap justify-center gap-3">
           <Link href="/cars/" className="group/btn btn-primary px-6 py-3.5">
             Browse Cars <ArrowRight className="size-4 transition-transform duration-300 group-hover/btn:translate-x-1" aria-hidden />
@@ -71,8 +77,8 @@ export default function Home() {
             <WhatsAppIcon className="size-4" /> Chat on WhatsApp
           </a>
         </div>
-        {/* keeps the hero the same height it had with the search bar (109 px desktop / 292 px phone) */}
-        <div aria-hidden className="h-[292px] sm:h-[109px]" />
+        {/* desktop: keeps the hero the same height it had with the search bar (phones: hero fills the screen instead) */}
+        <div aria-hidden className="hidden sm:block sm:h-[109px]" />
       </VideoHero>
 
       {/* CARS – featured car cards (same card as /cars/); photos change on their own */}

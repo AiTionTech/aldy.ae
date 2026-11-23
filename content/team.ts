@@ -12,6 +12,26 @@ export type TeamMember = {
   role: string;
   bio?: string;
   linkedin?: string;
+  /** screen-reader label for the LinkedIn icon (default: "<name> on LinkedIn") */
+  linkedinLabel?: string;
 };
 
-export const team: TeamMember[] = [];
+// Names and roles from the client (23 Nov 2026). Mohamed has no photo yet – an initials avatar is shown.
+export const team: TeamMember[] = [
+  {
+    slug: "mohamed",
+    name: "Mohamed",
+    role: "Managing Director",
+    bio: "Leads Aldy Rent A Car and looks after our fleet, partners and the way we serve every customer.",
+    // His own LinkedIn URL is not known yet → the company page for now (TODO: replace)
+    linkedin: "https://www.linkedin.com/company/aldy-rent-a-car/",
+    linkedinLabel: "Aldy Rent A Car on LinkedIn",
+  },
+  {
+    slug: "atheef-jalaldeen",
+    name: "Atheef Jalaldeen",
+    role: "Operations Manager",
+    bio: "Runs our day-to-day operations – bookings, car deliveries and collections, and support for customers on the road.",
+    linkedin: "https://www.linkedin.com/in/mjmatheef/",
+  },
+];

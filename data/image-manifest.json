@@ -1008,5 +1008,12 @@
     "w": 974,
     "h": 462
   },
-  "team": {}
+  "team": {
+    "atheef-jalaldeen": {
+      "src": "/images/team/atheef-jalaldeen.webp",
+      "thumb": "/images/team/atheef-jalaldeen-400.webp",
+      "w": 800,
+      "h": 1000
+    }
+  }
 }
