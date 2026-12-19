@@ -1,8 +1,8 @@
-import { faqs, faqText } from "@/content/faqs";
+import { faqs, faqText, faqTopics } from "@/content/faqs";
 import { pageMeta } from "@/lib/seo";
 import { faqSchema } from "@/lib/schema";
 import { waLink } from "@/lib/site";
-import FaqList from "@/components/FaqList";
+import FaqExplorer from "@/components/FaqExplorer";
 import { JsonLd, PageHeader } from "@/components/common";
 import { WhatsAppIcon } from "@/components/icons";
 
@@ -22,8 +22,8 @@ export default function FaqPage() {
         title="Frequently Asked Questions"
         intro="Everything you need to know before renting a car with us. Can't find your answer? Ask us on WhatsApp."
       />
-      <section className="container-x max-w-4xl py-12">
-        <FaqList items={faqs} />
+      <section className="container-x max-w-6xl py-12">
+        <FaqExplorer topics={faqTopics} faqs={faqs} />
         <div className="mt-10 flex flex-col items-start gap-4 rounded-3xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-lg font-bold">Still have a question?</h2>

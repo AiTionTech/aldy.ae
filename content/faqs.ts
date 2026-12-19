@@ -122,3 +122,18 @@ export const faqText = (f: Faq) =>
   f.answer
     .map((b) => (typeof b === "string" ? b : "list" in b ? b.list.join(", ") + "." : `${b.heading}:`))
     .join(" ");
+
+/** Topics for the /faq/ page sidebar (21st.dev "FAQ Tabbed Explorer" layout, 24 Nov 2026). Every FAQ slug must be in exactly one topic. */
+export type FaqTopic = { id: string; label: string; icon: "booking" | "drivers" | "road" | "support"; slugs: string[] };
+
+export const faqTopics: FaqTopic[] = [
+  { id: "booking", label: "Booking & payment", icon: "booking", slugs: ["reserve", "payment", "deposit", "extend", "late-return"] },
+  {
+    id: "drivers",
+    label: "Drivers & documents",
+    icon: "drivers",
+    slugs: ["documents-required", "driving-license", "minimum-age", "is-it-possible-to-allow-someone-else-to-drive-the-rental-car-apart-from-me"],
+  },
+  { id: "road", label: "On the road", icon: "road", slugs: ["fuel-salik", "mileage", "smoking"] },
+  { id: "support", label: "Insurance & support", icon: "support", slugs: ["insurance", "accident", "roadside-assistance"] },
+];

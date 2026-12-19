@@ -34,6 +34,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // scroll sideways. "clip" (not "hidden") keeps the sticky header and booking widget working.
     <html lang="en" className={`${jakarta.variable} ${bricolage.variable} overflow-x-clip`} suppressHydrationWarning>
       <head>
+        {/* Must stay a plain inline <script> in <head> so it runs before the first paint (next/script
+            beforeInteractive moves it to the end of the body → sections would flash, tried 24 Nov 2026).
+            React 19 logs a dev-only "script tag while rendering" console error for it – harmless, not in production. */}
         <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
       </head>
       <body className="flex min-h-dvh flex-col overflow-x-clip font-sans">

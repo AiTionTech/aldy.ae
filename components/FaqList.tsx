@@ -1,18 +1,29 @@
-import { Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { Faq } from "@/content/faqs";
 import FaqGroup from "./FaqGroup";
 
-/** Accordion: opening one question closes the others (shared `name` + FaqGroup fallback) */
+/*
+  FAQ accordion – card style adapted from the 21st.dev "FAQ Tabbed Explorer" (uilayout.contact): every question is its
+  own soft card with a chevron; the open card gets a sand edge and a white body. Used on /faq/ (inside FaqExplorer) and
+  the home page. Opening one question closes the others (shared `name` + FaqGroup fallback); /faq/#slug opens it.
+*/
 export default function FaqList({ items, group = "faq" }: { items: Faq[]; group?: string }) {
   return (
-    <FaqGroup className="divide-y divide-line rounded-3xl border border-line bg-white">
+    <FaqGroup className="space-y-3">
       {items.map((f) => (
-        <details key={f.slug} id={f.slug} name={group} className="group scroll-mt-24 px-5 sm:px-6">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold [&::-webkit-details-marker]:hidden">
-            <h3 className="text-base">{f.question}</h3>
-            <Plus className="size-5 shrink-0 text-muted transition-transform duration-300 group-open:rotate-45 group-open:text-accent-700" aria-hidden />
+        <details
+          key={f.slug}
+          id={f.slug}
+          name={group}
+          className="group scroll-mt-24 rounded-2xl border border-line bg-white shadow-card transition-[border-color,box-shadow] duration-300 open:border-accent-500/60 open:shadow-lift hover:border-brand-300"
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 font-semibold sm:px-6 [&::-webkit-details-marker]:hidden">
+            <h3 className="text-base text-pretty">{f.question}</h3>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-canvas text-muted transition-[transform,background-color,color] duration-300 group-open:rotate-180 group-open:bg-accent-500 group-open:text-brand-700">
+              <ChevronDown className="size-4" aria-hidden />
+            </span>
           </summary>
-          <div className="prose-aldy pb-5 text-muted">
+          <div className="prose-aldy border-t border-line px-5 pt-4 pb-5 text-muted sm:px-6">
             {f.answer.map((b, i) =>
               typeof b === "string" ? (
                 <p key={i}>{b}</p>
