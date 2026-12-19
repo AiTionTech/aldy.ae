@@ -18,6 +18,9 @@
 /product/rent-mitsubishi-attrage/ /cars/mitsubishi-attrage/ 301
 /product/mg-gt5/ /cars/ 301
 /product/rent-toyota-rush/ /cars/ 301
+/product/mitsubishi-asx-glx/ /cars/ 301
+# Any other old product page. Keep this below all the /product/ lines above: the first match wins
+/product/* /cars/ 301
 /product-category/economic-car/ /cars/economy/ 301
 /product-category/luxury-car/ /cars/economy/ 301
 /luxury-cars/ /cars/economy/ 301
