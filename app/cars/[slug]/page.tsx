@@ -5,7 +5,7 @@ import { Check, DoorOpen, FileText, Fuel, Gauge, Luggage, Settings2, ShieldCheck
 import { cars, carsInCategory, categories, getCar, relatedCars, toCard, toCards, toShowcase, type Car, type Category } from "@/lib/cars";
 import { locationNames } from "@/lib/locations";
 import { formatAED } from "@/lib/format";
-import { pageMeta } from "@/lib/seo";
+import { carMeta, pageMeta } from "@/lib/seo";
 import { carSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import { enquiryLink } from "@/lib/whatsapp";
@@ -38,10 +38,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const car = getCar(slug);
   if (!car) return {};
   return pageMeta({
-    title: `Rent ${car.name} ${car.year} in Dubai – ${formatAED(car.price.day)}/day | Aldy Rent A Car`,
-    description: `${car.tagline} Rent the ${car.name} ${car.year} in Dubai from ${formatAED(car.price.day)} a day${
-      car.price.month ? ` or ${formatAED(car.price.month)} a month` : ""
-    }. Book on WhatsApp with delivery to your door.`,
+    ...carMeta(car),
     path: `/cars/${car.slug}/`,
     image: car.images[0]?.src,
   });
@@ -124,7 +121,7 @@ function CarPage({ car }: { car: Car }) {
             {car.bodyType} · {car.year}
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
-            {car.name} <span className="text-muted">{car.year}</span>
+            {car.name} {car.year} <span className="text-muted">for rent in Dubai</span>
           </h1>
           <p className="mt-2 max-w-2xl text-muted">{car.tagline}</p>
         </div>

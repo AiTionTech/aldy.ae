@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/common";
 
 export const metadata = pageMeta({
-  title: `Car Rental Delivery Locations in Dubai & Sharjah (${locations.length} Areas) | Aldy Rent A Car`,
+  title: `Car Rental Delivery: ${locations.length} Areas in Dubai & Sharjah | Aldy`,
   description:
     "We deliver rental cars across Dubai and Sharjah – DXB and Sharjah airports, Dubai Marina, Downtown, Business Bay, JVC, Al Barsha and more. Find your area.",
   path: "/locations/",

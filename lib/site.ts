@@ -10,6 +10,7 @@ export const site = {
   address: {
     line1: "Prime Executive Business Center, Office No 78",
     line2: "Al Fajer Business Centre Building, Garhoud",
+    schemaStreet: "Office No 78, Al Fajer Business Centre, Al Garhoud", // JSON-LD (user wording, 19 Dec 2026)
     city: "Dubai",
     country: "United Arab Emirates",
     countryCode: "AE",

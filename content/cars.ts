@@ -60,6 +60,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "The Land Cruiser VXR is the SUV most people picture when they think of the UAE: big, comfortable and confident on long highway drives to Abu Dhabi, Al Ain or the east coast.",
       "With seven seats and a spacious cabin, it works well for families, groups of friends and business teams. Monthly rates make it good value for longer stays.",
+      "Parking sensors take the stress out of mall car parks, and Apple CarPlay or Android Auto puts your maps on the screen. Planning a day in Hatta or the Liwa area? Keep to paved roads, and ask us before you book if your trip is unusual.",
     ],
     highlights: ["409 hp", "7 seats", "Parking sensors", "Apple CarPlay and Android Auto"],
     featured: true,
@@ -73,6 +74,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "The C300 gives you Mercedes-Benz comfort and a polished image without luxury-car prices. It is smooth on Sheikh Zayed Road, easy to park and well suited to client meetings.",
       "A popular choice for business travellers and residents who want something a step up from an economy car, for a few days or a full month.",
+      "The 9-speed automatic keeps the engine relaxed at highway speed, and the rear camera and parking sensors help in DIFC and Downtown car parks. It seats five, with room for a suitcase in the boot.",
     ],
     highlights: ["9-speed automatic", "Parking sensors", "Rear-view camera", "Apple CarPlay and Android Auto"],
     featured: true,
@@ -86,6 +88,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "Try electric driving in Dubai with the Tesla Model 3 Long Range. It is quick off the line, silent in traffic and comes with Tesla's large touchscreen and over-the-air features.",
       "Charging stations are easy to find across Dubai's malls and residential areas, which makes the Model 3 a smart choice for city driving and monthly rentals.",
+      "Dual-motor all-wheel drive gives it strong, steady acceleration, and the rear camera and sensors make parking simple. New to electric cars? Ask us on WhatsApp how charging works before you collect it.",
     ],
     highlights: ["0–100 km/h in about 4.4 s", "Dual-motor all-wheel drive", "Parking sensors and rear camera", "Large touchscreen"],
     featured: true,
@@ -99,6 +102,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "The Xpander is a practical family car with a raised driving position and a flexible cabin. It is easy to drive in the city and comfortable on longer trips.",
       "A good fit for families and small groups who want more space than a sedan without paying SUV prices.",
+      "The raised seats make it easier to lift children in and out, and the rear camera and parking sensors help on school runs and at the mall. Travelling with a lot of luggage? Tell us, and we will help you choose the right car.",
     ],
     highlights: ["Raised seating position", "Parking sensors", "Rear-view camera", "Vehicle stability control"],
   },
@@ -111,6 +115,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "The JAC J7 is a stylish new sedan with a sloping liftback rear, a modern dashboard and a turbocharged engine that feels lively in city traffic.",
       "Choose your colour – blue, red, black or white – and we will confirm availability on WhatsApp. Monthly rates make it one of the best-value cars in our fleet.",
+      "Inside you get Apple CarPlay and Android Auto, a rear camera and parking sensors. The liftback opens wide, which makes shopping bags and suitcases easier to load than in a normal sedan.",
     ],
     highlights: ["Turbocharged engine", "Rear-view camera", "Parking sensors", "Alloy wheels", "Apple CarPlay and Android Auto"],
     featured: true,
@@ -137,6 +142,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "The Toyota Yaris is a dependable everyday car with low running costs. It is light, easy to manoeuvre and simple to park in busy areas like Deira or Bur Dubai.",
       "Ideal for daily commutes, visitors on a budget and longer monthly rentals.",
+      "The CVT automatic is smooth in stop-start traffic on Al Ittihad Road or Sheikh Zayed Road, and the rear camera helps with street parking. It seats five, so it also works as a small family car.",
     ],
     highlights: ["Fuel efficient", "Parking sensors", "Rear-view camera", "Seats 5"],
   },
@@ -149,6 +155,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "The MG5 offers a roomy cabin and a big boot at a very friendly price. It is a sensible choice for monthly rentals and everyday driving around Dubai and Sharjah.",
       "If you need a car for a month or longer, ask us on WhatsApp about our current monthly offers.",
+      "It sits between our smallest sedans and the JAC J7: more cabin space than a city car, with parking sensors to help in apartment car parks. A practical pick if you commute from areas such as JVC or Silicon Oasis.",
     ],
     highlights: ["Spacious boot", "Parking sensors", "Low monthly rate"],
   },
@@ -161,6 +168,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "The Corolla is one of the most trusted cars in the UAE: comfortable, reliable and economical. It handles city traffic and long highway drives equally well.",
       "A safe choice for residents, business visitors and families, whether you need it for a weekend or a full month.",
+      "The 1.6-litre engine has enough power for relaxed overtaking on the road to Abu Dhabi, and the CVT automatic keeps city driving easy. If you have never driven in the UAE before, this is a simple car to start with.",
     ],
     highlights: ["121 hp", "Parking sensors", "4-speaker audio", "Seats 5"],
   },
@@ -173,6 +181,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "The Nissan Sunny is a simple, comfortable sedan with generous rear legroom and a large boot. It keeps fuel costs low and is easy to drive for anyone new to Dubai roads.",
       "Great value for daily and monthly rentals.",
+      "The boot takes airport luggage with ease, so it suits visitors landing at DXB or Sharjah. A rear camera and parking sensors help in busy areas, and the running costs stay low if you keep it for a month.",
     ],
     highlights: ["Large boot", "Parking sensors", "Rear-view camera", "Seats 5"],
   },
@@ -185,6 +194,7 @@ export const carContent: Record<string, CarContent> = {
     description: [
       "The Mitsubishi Attrage is the lowest-cost way to get around Dubai. It is light on fuel, simple to drive and small enough to park almost anywhere.",
       "Perfect for budget travellers, short errands and long monthly rentals where every dirham counts.",
+      "Small does not mean basic: it has cruise control for Emirates Road, parking sensors, and Apple CarPlay and Android Auto for your maps and music. It is at its best with one to three people on board.",
     ],
     highlights: ["Very fuel efficient", "Cruise control", "Parking sensors", "Apple CarPlay and Android Auto"],
     featured: true,

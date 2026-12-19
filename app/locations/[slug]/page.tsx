@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Lightbulb, MapPin, Phone, Truck } from "lucide-react";
-import { getCar, cheapestDay, fleetLine, toCard, type Car } from "@/lib/cars";
+import { getCar, cheapestDay, toCard, type Car } from "@/lib/cars";
 import { getLocation, locations, locationPath } from "@/lib/locations";
 import { formatAED } from "@/lib/format";
-import { pageMeta } from "@/lib/seo";
+import { locationMeta, pageMeta } from "@/lib/seo";
 import { site, waLink } from "@/lib/site";
 import CarCard from "@/components/CarCard";
 import { PageHeader } from "@/components/common";
@@ -20,8 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const l = getLocation((await params).slug);
   if (!l) return {};
   return pageMeta({
-    title: `Car Rental in ${l.name} – Delivery from ${formatAED(cheapestDay())}/day | Aldy Rent A Car`,
-    description: `Rent a car with delivery in ${l.name}. ${l.intro[0].split(". ")[0]}. City cars, SUVs and executive cars, booked on WhatsApp.`.slice(0, 300),
+    ...locationMeta(l, cheapestDay()),
     path: locationPath(l),
   });
 }
@@ -60,8 +59,8 @@ export default async function LocationPage({ params }: Params) {
           <h2>Renting a car in {l.name}</h2>
           <p>{l.intro[1]}</p>
           <p>
-            Choose any car from our fleet – {fleetLine().replace(/^From/, "from")} – then send us your dates on WhatsApp. We confirm availability, the
-            delivery time and the final price before you pay anything.
+            For {l.name} we suggest {popular.map((c) => `the ${c.name} (${formatAED(c.price.day)} a day)`).join(", ").replace(/, ([^,]*)$/, " or $1")}. Send us
+            your dates on WhatsApp and we confirm availability, the delivery time and the final price before you pay anything.
           </p>
         </div>
         <div className="space-y-4">

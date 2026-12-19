@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Car as CarIcon, Clock, ShieldCheck, Sparkles, Truck, Wrench } from "lucide-react";
-import { cars, cheapestDay, fleetLine, getCar, toCard, type Car } from "@/lib/cars";
+import { cheapestDay, fleetLine, getCar, toCard, type Car } from "@/lib/cars";
 import { faqs } from "@/content/faqs";
 import { formatAED } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
@@ -20,8 +20,8 @@ import { JsonLd, SectionHeading } from "@/components/common";
 import { WhatsAppIcon } from "@/components/icons";
 
 export const metadata = pageMeta({
-  title: `Car Rental Dubai from ${formatAED(cheapestDay())}/day – Sedans, SUVs & Executive Cars | Aldy Rent A Car`,
-  description: `Rent a car in Dubai from ${formatAED(cheapestDay())} a day – ${[...new Set(cars.map((c) => c.make))].slice(0, 5).join(", ")} and more. Book in seconds on WhatsApp with delivery to your home, hotel or the airport.`,
+  title: `Rent a Car Dubai from ${formatAED(cheapestDay())}/day | Aldy, Al Garhoud`,
+  description: `Rent a car in Dubai from ${formatAED(cheapestDay())}/day. Based in Al Garhoud near DXB, we deliver to your home, hotel or airport. Book on WhatsApp.`,
   path: "/",
 });
 
@@ -67,7 +67,7 @@ export default function Home() {
           </span>
         </h1>
         <p className="hero-in-2 mt-6 max-w-xl text-lg leading-8 text-white/85">
-          {fleetLine()}. Book in one WhatsApp tap.
+          {fleetLine()}, delivered from our Al Garhoud office. Book in one WhatsApp tap.
         </p>
         <div className="hero-in-3 mt-9 flex flex-wrap justify-center gap-3">
           <Link href="/cars/" className="group/btn btn-primary px-6 py-3.5">

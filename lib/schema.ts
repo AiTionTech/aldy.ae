@@ -19,7 +19,7 @@ export function businessSchema() {
     priceRange: `${formatAED(cheapestDay())} – ${formatAED(priciestDay())} per day`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: `${site.address.line1}, ${site.address.line2}`,
+      streetAddress: site.address.schemaStreet,
       addressLocality: "Dubai",
       addressRegion: "Dubai",
       addressCountry: site.address.countryCode,

@@ -58,7 +58,16 @@ for (const f of htmlFiles) {
   else (titles.get(title) ?? titles.set(title, []).get(title)).push(r);
   if (!desc) errors.push(`${r}: missing meta description`);
   else if (!isErrorPage(r)) (descriptions.get(desc) ?? descriptions.set(desc, []).get(desc)).push(r);
-  if (r !== "/_not-found/" && r !== "/404/" && !html.includes('rel="canonical"')) errors.push(`${r}: missing canonical`);
+  if (!isErrorPage(r) && !html.includes(`<link rel="canonical" href="https://aldy.ae${r}"`)) errors.push(`${r}: canonical is missing or not https://aldy.ae${r}`);
+  // car + location pages: search-result lengths and breadcrumbs
+  if (/^\/(cars|locations)\/[^/]+\/$/.test(r)) {
+    const plain = (s = "") => s.replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
+    if (plain(title).length > 62) errors.push(`${r}: title is ${plain(title).length} characters (max 62)`);
+    if (plain(desc).length > 155) errors.push(`${r}: description is ${plain(desc).length} characters (max 155)`);
+    if (!html.includes('"@type":"BreadcrumbList"')) errors.push(`${r}: missing BreadcrumbList`);
+  }
+  if (r === "/" && !html.includes('"@type":"AutoRental"')) errors.push("/: missing AutoRental JSON-LD");
+  if (r === "/faq/" && !html.includes('"@type":"FAQPage"')) errors.push("/faq/: missing FAQPage JSON-LD");
   for (const b of BANNED) if (b.test(text)) errors.push(`${r}: contains banned text ${b}`);
   if (/NaN|undefined|AED null/.test(text)) errors.push(`${r}: contains NaN/undefined/null in visible text`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -88,7 +97,7 @@ const sitemap = fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
 const sitemapUrls = [...sitemap.matchAll(/<loc>https:\/\/aldy\.ae([^<]*)<\/loc>/g)].map((m) => m[1]);
 for (const u of sitemapUrls) if (!exists(u)) errors.push(`sitemap: ${u} does not exist`);
 const pages = htmlFiles.map(route).filter((r) => !["/404/", "/_not-found/"].includes(r));
-for (const p of pages) if (!sitemapUrls.includes(p)) warn.push(`sitemap: ${p} not listed`);
+for (const p of pages) if (!sitemapUrls.includes(p)) errors.push(`sitemap: ${p} not listed`);
 
 console.log(`Checked ${htmlFiles.length} pages, ${redirects.length} redirects, ${sitemapUrls.length} sitemap URLs.`);
 warn.forEach((w) => console.warn("warn:", w));
