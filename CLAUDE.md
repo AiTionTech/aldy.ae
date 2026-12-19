@@ -12,7 +12,7 @@
 | `npm run images` | Re-creates `public/images/**` WebP files + `data/image-manifest.json` from `aldy_uploads/` (git-ignored originals). Only needed when photos change |
 | `npm run lint` | ESLint |
 
-Cloudflare Pages: build command `npm run build`, output folder `out`, Node 20+.
+Hosting: Cloudflare **Worker** `aldy-pages-dev` (static assets from `out/`, config in `wrangler.jsonc`). Every push to `main` deploys automatically to https://aldy.ae and https://aldy-pages-dev.aitiontechsl.workers.dev. Build command `npm run build`, deploy command `npx wrangler deploy`, Node 20+.
 
 ## Where things live
 - `lib/site.ts` – phone, email, address, socials, mileage rule (single source of truth)
@@ -33,7 +33,7 @@ Cloudflare Pages: build command `npm run build`, output folder `out`, Node 20+.
 - Header (`components/HeaderShell.tsx`): charcoal bar on every page; on the home page it stays transparent over the video hero (`[data-hero]` in `video-hero.tsx`) and turns charcoal once the hero has scrolled away. Menu = Home, Cars (drop-down), FAQ, About, Contact (`lib/site.ts` `nav`, user choice 19 Nov 2026 – Locations left out because the booking form has the area picker, Blog moved to the footer)
 - Footer (`components/Footer.tsx`): dark, brand row (logo, orange "Chat on WhatsApp", socials) + Company / Rentals / Support / Contact columns + bottom bar with "Powered by AiTion Labs" (plain text; TODO link). Only real pages are linked; TODOs mark Careers, SUV, Monthly, office hours, X/TikTok
 - Floating contact (`components/StickyContactBar.tsx`): ONLY a round WhatsApp button on phones and desktop – the floating Call button and the mobile Call/WhatsApp bottom bar were removed (user decision 19 Nov 2026, overrides HANDOVER §4 "sticky Call + WhatsApp"). Calling stays in the mobile menu, booking form, contact page and footer
-- FAQ (`components/FaqList.tsx` + `FaqGroup.tsx`): one answer open at a time (shared `<details name>` + capture-phase toggle fallback); `/faq/#slug` opens that answer
+- FAQ (24 Nov 2026, 21st.dev "FAQ Tabbed Explorer" by uilayout.contact, adapted): /faq/ = `components/FaqExplorer.tsx` – topic sidebar (4 topics in `content/faqs.ts` `faqTopics`; every FAQ slug in exactly one topic) + card accordion `components/FaqList.tsx` (also used on the home page). All answers are in the server HTML; tabs only hide other topics after JS. One answer open at a time (shared `<details name>` + `FaqGroup.tsx` fallback); `/faq/#slug` switches to that topic and opens the answer, `/faq/#booking` etc. opens a topic
 - Motion (landing-page-design B7): `components/ScrollReveal.tsx` (mounted in layout; re-observes on every route change – track watched elements per effect run, never with a DOM flag, or the persistent footer stays hidden; boot script shows everything if it hasn't started 4 s after load) reveals `[data-reveal]`, `[data-reveal-stagger]` (children step 80 ms) and `[data-reveal-line]` once on scroll; CSS in `globals.css`. Hidden only when `<html class="reveal">` (inline boot script, skipped for reduced motion) – never put `data-reveal` on above-the-fold content or the LCP element. Hero / page-header entrance via `.hero-in-1/2/3` (h1 moves without fading). Mobile menu links `.menu-item-in`. Buttons and cards lift on hover
 - Not published (unverified): opening hours, payment-card logos, "12 car types / 179 cars", fuel-economy figures (several were wrong in the data)
 - Favicon: the real Aldy favicon (white "a" on black), copied unchanged to `app/icon.png` by `npm run images` – do not recolour it to the theme. Apple/512 px icons are the same design, rebuilt from the logo's "a" for sharpness
@@ -66,7 +66,7 @@ Cloudflare Pages: build command `npm run build`, output folder `out`, Node 20+.
 8. Data that looked wrong and was corrected/omitted: Land Cruiser seats (7), Xpander body type (MPV), C300 body type (sedan), JAC black listing photos named "White"
 
 ## Lighthouse (local, mobile, Nov 2026)
-Accessibility 100, SEO 100, Best practices 100, CLS 0 on all tested pages. Performance 70–96 locally (very noisy on the dev machine under 4× CPU throttle). Re-check with PageSpeed Insights on the `*.pages.dev` deploy.
+Accessibility 100, SEO 100, Best practices 100, CLS 0 on all tested pages. Performance 70–96 locally (very noisy on the dev machine under 4× CPU throttle). Re-check with PageSpeed Insights on https://aldy.ae or https://aldy-pages-dev.aitiontechsl.workers.dev.
 
 ---
 
@@ -79,14 +79,14 @@ Put this file in the repo root (or rename to `CLAUDE.md`) so Claude Code reads i
 
 ## 1. Project in one paragraph
 
-Rebuild **aldy.ae** (Aldy Rent A Car LLC, Dubai) as a fast, static React website hosted on **Cloudflare Pages**. Visitors browse cars, pick a car and dates, and press a button that opens **WhatsApp** with the booking details filled in. There is **no online payment, no online booking engine, no database, no admin panel and no server**. Only the developer changes content (edit data files → push to GitHub → Cloudflare deploys). The current WordPress site on AWS stays live until the new site is ready, then the domain is switched and AWS is closed.
+Rebuild **aldy.ae** (Aldy Rent A Car LLC, Dubai) as a fast, static React website hosted on a **Cloudflare Worker**. Visitors browse cars, pick a car and dates, and press a button that opens **WhatsApp** with the booking details filled in. There is **no online payment, no online booking engine, no database, no admin panel and no server**. Only the developer changes content (edit data files → push to GitHub → Cloudflare deploys). The current WordPress site on AWS stays live until the new site is ready, then the domain is switched and AWS is closed.
 
 ## 2. Decisions already made (do not change without asking)
 
 | Area | Decision |
 |---|---|
 | Framework | React with TypeScript. **Use Next.js with static export** (`output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }`) so every page is pre-rendered HTML that Google can read. A plain client-side React app is not acceptable for SEO. |
-| Hosting | **Cloudflare Pages** (free), deployed from GitHub. Build output folder: `out`. |
+| Hosting | **Cloudflare Worker** `aldy-pages-dev` (free), auto-deployed from GitHub on push to `main`. Serves the build output folder `out`. |
 | DNS | **Cloudflare** (free). See section 10. |
 | Data | JSON files in `/data` (provided). No database. |
 | Images | Static files in `/public/images`, converted to WebP. No CMS, no R2. |
@@ -214,14 +214,14 @@ Use `encodeURIComponent`. Works on mobile (opens the app) and desktop (WhatsApp 
 | CNAME | fxffd7ygj5pa | gv-rfi2j5dqdexpbu.dv.go… (copy full value from Lightsail – Google Workspace verification) |
 | TXT | aldy.ae | facebook-domain-verification=… (copy full value) |
 | TXT | aldy.ae | tr-claim-record=a32d60… (copy full value) |
-| A | aldy.ae, www | 18.192.32.155 (old AWS server) – **replace** with the Cloudflare Pages custom domain |
+| A | aldy.ae, www | 18.192.32.155 (old AWS server) – **replace** with the Cloudflare Worker custom domain |
 
 - Add (missing today): `TXT aldy.ae "v=spf1 include:_spf.google.com ~all"`, DKIM from Google Workspace Admin → Gmail → Authenticate email, `TXT _dmarc "v=DMARC1; p=none; rua=mailto:info@aldy.ae"`.
 
 Steps:
-1. Build and test on `*.pages.dev`.
+1. Build and test on `aldy-pages-dev.aitiontechsl.workers.dev`.
 2. Add aldy.ae to Cloudflare (free); check every record above is present.
-3. In the Pages project → Custom domains → add `aldy.ae` and `www.aldy.ae` (redirect www → apex or the reverse, pick one).
+3. In the Worker `aldy-pages-dev` → Settings → Domains & Routes → add `aldy.ae` and `www.aldy.ae` (redirect www → apex or the reverse, pick one).
 4. In Etisalat, replace the 4 AWS nameservers with the 2 Cloudflare nameservers.
 5. Check: site loads with HTTPS on both hosts, old URLs redirect, email to and from info@aldy.ae works.
 6. Keep AWS 1–2 weeks as fallback, then delete servers, WAF, CloudFront and DNS zones, and close the account.
